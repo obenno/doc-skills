@@ -28,7 +28,7 @@ Test every material answer on the page before signing off:
 1. **Intent:** The page satisfies one clear primary user question, topic, or task.
 2. **Answer-first:** Each section leads with the direct answer or outcome before extended background.
 3. **Title & heading distinction:** Page title and headings identify the exact content and distinguish it from sibling pages.
-4. **Standalone passage:** Retrieving an important section on its own remains accurate with minimal surrounding context (without mechanically repeating context in every paragraph).
+4. **Standalone passage:** Retrieving an important section—or pasting a copy-paste agent prompt into a fresh session—remains accurate and self-directed with minimal surrounding context, never relying on adjacent page headings to explain the intended audience, permission boundary, or deliverable.
 5. **Attached qualification:** Conditions, limits, warnings, and exceptions sit immediately beside the claim or step they qualify so chunks never strip critical caveats.
 6. **Explicit scope:** Applicable plan, version, role, platform, environment, region, or configuration is stated clearly.
 7. **Consistent terminology:** Official product terms are defined near first use and applied consistently; common reader aliases appear once alongside the official term when helpful (*"single sign-on (SSO)"*).

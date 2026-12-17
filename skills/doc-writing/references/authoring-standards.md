@@ -34,8 +34,20 @@ AI assistants and skimming readers both consume individual sections out of order
 ## 4. Dual-Audience Hygiene (Humans + Agents)
 
 - Keep user-facing guides free of internal implementation jargon (private helper names, internal ticket IDs, unreleased codenames). Place contributor internals in dedicated architecture or contributing docs.
-- Keep one unified copy-paste agent prompt when documenting agent integration, routing runtime/platform branches inside that single prompt rather than duplicating variants.
 - Mark unverified values explicitly as `[writer to confirm]` so reviewers catch gaps before publication.
+
+### Copy-Paste Agent Prompts (One Prompt Per User Goal)
+
+Treat **user goal** and **runtime/platform** as separate decisions. Write one self-contained agent prompt per distinct user goal, and route runtime/platform branches *inside* that goal's prompt so the receiving agent selects only the runtime needed for the task:
+
+- **Lead with the goal and deliverable:** Label the expected outcome beside each copy block and open the copied text with a verb stating that exact goal so the prompt stands alone when pasted without page headings. When both audiences apply, present **Use with an AI agent** before **Developer integration**.
+- **State permission boundaries and input rules:** Tell the agent which actions require user approval (installing software, scaffolding a project, writing files beyond requested outputs) and instruct it to request missing inputs while keeping unknown metadata unspecified rather than inheriting demo defaults.
+
+| Reader's Goal | First Useful Action | Expected Deliverable |
+|---|---|---|
+| **Use existing software** | Check local availability and ask for missing inputs (preserving unknown metadata) | Result, explanation of warnings/limits, and only requested output files; ask before installing or scaffolding |
+| **Integrate software** | Confirm target project, feature, and runtime | Scoped changes in the target project with success/error verification; ask before creating a standalone app |
+| **Deploy or administer** *(when applicable)* | Confirm target environment and authorized changes | Configured service or environment with operational checks |
 
 ## Attribution
 

@@ -31,7 +31,17 @@ Verify every new or modified code sample and shell command:
 - **Public-repo hygiene (for public docs):** When publishing public docs from a broader workspace, scan touched docs for unintended private repo names, internal hostnames, or local paths.
 - **Docs build check:** If the repo defines a docs build or lint script (e.g., `npm run build`, `mkdocs build --strict`, `quarto render`), run it and confirm zero build errors or unknown-language warnings.
 
-## 4. Site-Level Agent Readiness (Only When Site Config Is in Scope)
+## 4. Copy-Paste Agent Prompt Verification (When Agent Prompts Are Present)
+
+Evaluate each copy-paste prompt independently—as pasted into a fresh agent session without page headings or prior conversation—before publishing:
+
+- **Opening verb & deliverable match:** Confirm the first sentence states the intended user goal (use existing software vs. integrate into an application vs. deploy/administer) and matches the label beside the copy block.
+- **First action & missing-input handling:** Confirm end-user prompts check tool availability and request missing inputs without carrying over sample defaults, and developer prompts confirm target project, feature, and runtime before scaffolding.
+- **Permission & file-change boundaries:** Confirm the prompt requires approval before installing software, creating a standalone project, or writing files beyond requested outputs, and specifies what the agent should return when done.
+- **Linked documentation version & preview drift:** Check every doc URL embedded in copied prompts. When verifying unpublished or preview docs that reference absolute production URLs, record which live vs. local doc version a receiving agent will fetch and flag mismatches before relying on version-specific guidance.
+- **Fresh-session smoke checks (when live agent testing is feasible):** Test copied prompts in a disposable workspace with synthetic inputs—covering tool available vs. unavailable, unknown metadata, no output files vs. one requested output file, existing app vs. unclear target project, and preview-vs-published links—and confirm first actions, file changes, and final outputs match the labeled goal.
+
+## 5. Site-Level Agent Readiness (Only When Site Config Is in Scope)
 
 Apply these `afdocs`-aligned checks only when building or auditing a docs site (skip for single-page prose edits):
 

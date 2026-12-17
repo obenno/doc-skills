@@ -84,6 +84,7 @@ When a project serves **2+ audiences** (e.g., a Rust bioinformatics CLI + npm/WA
 
 - Route audiences explicitly at the top of the Hub/`README` (e.g., *"Run the CLI (Analysts)"* vs. *"Embed via npm/WASM or Rust API (Developers)"*).
 - Keep each track clean: end-user quickstarts show Bioconda/binary install + sample dataset + output meaning without bundler/FFI internals; developer guides jump straight to entry points, schemas, and lifecycle contracts.
+- Extend audience routing to readers operating or integrating the software through an AI agent: provide separate, clearly labeled copy-paste prompts for each audience goal (leading with end-user operation when both apply) rather than funneling all readers into one developer integration prompt.
 
 ## Attribution
 

@@ -38,6 +38,7 @@ When a project serves two or more audiences—such as a Rust bioinformatics CLI 
 
 - **End-user track:** Leads with one-command installation (Bioconda, Homebrew, or prebuilt binary), a quickstart on a toy sample dataset, and biological or domain interpretation of outputs without exposing bundler or FFI internals.
 - **Developer track:** Jumps straight to package entry points, types, output schemas, error codes, Web Worker batching, and teardown lifecycles.
+- **Agent prompt track:** Keeps copy-paste AI agent prompts separated by user goal—leading with **Use with an AI agent** before **Developer integration**—so end users get results instead of scaffolded applications.
 
 ## Real-world facet compositions
 
