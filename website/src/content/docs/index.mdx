@@ -1,0 +1,34 @@
+---
+title: doc-skills
+description: Framework-agnostic, portable Agent Skills for full-lifecycle technical documentation, multi-lens auditing, and release notes.
+template: splash
+hero:
+  tagline: Portable Agent Skills for full-lifecycle technical documentation, 4-facet software profiling, multi-lens auditing, and release notes.
+  actions:
+    - text: Get started
+      link: /doc-skills/getting-started/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/obenno/doc-skills
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Portable skills for every stage of documentation
+
+<CardGrid>
+  <Card title="doc-writing" icon="document">
+    Run the 5-step authoring lifecycle from source truth and 4-facet profiling to reality verification and audit handoff. [Read the doc-writing guide](/doc-skills/skills/doc-writing/).
+  </Card>
+  <Card title="doc-audit & check_doc.py" icon="approve-check">
+    Audit or surgically fix docs across AI/SEO/AEO chunking, cold-reader prerequisite gaps, and de-AI prose, backed by a zero-dependency Python linter. [Read the doc-audit guide](/doc-skills/skills/doc-audit/).
+  </Card>
+  <Card title="release-notes" icon="rocket">
+    Compile user-facing changelogs and breaking-change migration steps from git history, merged PRs, issues, and diffs. [Read the release-notes guide](/doc-skills/skills/release-notes/).
+  </Card>
+  <Card title="4-Facet Profiling" icon="puzzle">
+    Adapt docs cleanly to desktop apps, Rust/WASM CLIs, JS visualization packages, APIs, and bioinformatics workflows without brittle product buckets. [Explore the 4-facet model](/doc-skills/concepts/facet-profiles/).
+  </Card>
+</CardGrid>
