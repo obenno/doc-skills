@@ -36,3 +36,7 @@ AI assistants and skimming readers both consume individual sections out of order
 - Keep user-facing guides free of internal implementation jargon (private helper names, internal ticket IDs, unreleased codenames). Place contributor internals in dedicated architecture or contributing docs.
 - Keep one unified copy-paste agent prompt when documenting agent integration, routing runtime/platform branches inside that single prompt rather than duplicating variants.
 - Mark unverified values explicitly as `[writer to confirm]` so reviewers catch gaps before publication.
+
+## Attribution
+
+Draws on the [Google Developer Documentation Style Guide](https://developers.google.com/style), Mark Baker's *Every Page is Page One*, [Write the Docs](https://www.writethedocs.org/) (ARID), and [`GitbookIO/docs-skills`](https://github.com/GitbookIO/docs-skills) (MIT).

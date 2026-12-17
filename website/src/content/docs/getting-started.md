@@ -12,12 +12,12 @@ Select the full lifecycle workflow or install an individual sub-skill depending 
 | Skill | Standalone? | Primary Job | Dedicated Guide |
 |---|---|---|---|
 | `doc-writing` | Yes (built-in fallback without siblings) | Run the 5-step documentation lifecycle from source truth and 4-facet profiling to verification and audit handoff | [Run the doc-writing workflow](/doc-skills/skills/doc-writing/) |
-| `doc-audit` | Yes | Audit or surgically fix docs across AI/SEO/AEO chunking, cold-reader prerequisites, and de-AI prose, plus run `check_doc.py` | [Audit docs with doc-audit](/doc-skills/skills/doc-audit/) |
+| `doc-audit` | Yes | Audit or surgically fix docs across AI/SEO/AEO chunking, cold-reader prerequisites, and de-AI prose with zero runtime dependencies | [Audit docs with doc-audit](/doc-skills/skills/doc-audit/) |
 | `release-notes` | Yes | Draft user-facing release notes and `CHANGELOG.md` entries from git commits, PRs, tickets, and diffs | [Generate release notes](/doc-skills/skills/release-notes/) |
 
 ## Install across AI coding agents
 
-All three skills follow the standard `SKILL.md` + `references/` + `scripts/` layout supported by Antigravity, Claude Code, Codex, Gemini CLI, and Cursor.
+All three skills follow the standard pure-Markdown `SKILL.md` + `references/` layout (zero Python or Node runtime dependencies) supported by Antigravity, Claude Code, Codex, Gemini CLI, and Cursor.
 
 ### Install directly with the `skills` CLI
 
@@ -59,4 +59,4 @@ flowchart TD
 
 ## Verify installation
 
-Confirm the skills are discoverable by asking your agent to list available skills or run a read-only audit on a single existing page. For local static linting without invoking an agent, run `check_doc.py` directly as shown in [Audit docs with doc-audit](/doc-skills/skills/doc-audit/).
+Confirm the skills are discoverable by asking your agent to list available skills or run a read-only audit on a single existing page as shown in [Audit docs with doc-audit](/doc-skills/skills/doc-audit/).

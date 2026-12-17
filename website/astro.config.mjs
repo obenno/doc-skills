@@ -30,7 +30,7 @@ export default defineConfig({
         starlightLlmsTxt({
           projectName: 'doc-skills',
           description:
-            'Portable Agent Skills (doc-writing, doc-audit, release-notes) covering 4-facet software profiling, information architecture, reality verification, static + semantic auditing, and changelog compilation.',
+            'Portable pure-Markdown Agent Skills (doc-writing, doc-audit, release-notes) covering 4-facet software profiling, information architecture, reality verification, multi-lens auditing, and changelog compilation.',
           customSelectors: {
             all: ['.sl-anchor-link', '.doc-skills-md-bar'],
           },
@@ -49,7 +49,7 @@ export default defineConfig({
           label: 'Skills',
           items: [
             { label: 'doc-writing (Lifecycle)', slug: 'skills/doc-writing' },
-            { label: 'doc-audit & check_doc.py', slug: 'skills/doc-audit' },
+            { label: 'doc-audit (Multi-Lens)', slug: 'skills/doc-audit' },
             { label: 'release-notes (Changelogs)', slug: 'skills/release-notes' },
           ],
         },

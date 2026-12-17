@@ -57,7 +57,7 @@ To capture GitBook's strengths while closing every gap above under a minimal con
 
 - **Three portable, standalone-capable skills** under `skills/`:
   1. `skills/doc-writing/` — Full-lifecycle authoring workflow (discover house style & code truth → IA/doc-type plan → grounded draft → code/link/freshness verification → invoke `doc-audit`), with disclosed `references/` (`ia-and-types.md`, `authoring-standards.md`, `verification.md`).
-  2. `skills/doc-audit/` — Standalone invokable audit & surgical polish sub-skill with three composable lenses in disclosed `references/` (`ai-seo-aeo.md`, `prereq-cold-audit.md`, `de-ai-prose.md`) plus a zero-dependency deterministic static linter (`scripts/check_doc.py`).
+  2. `skills/doc-audit/` — Standalone invokable audit & surgical polish sub-skill with three composable lenses in disclosed `references/` (`ai-seo-aeo.md`, `prereq-cold-audit.md`, `de-ai-prose.md`) and zero external runtime dependencies.
   3. `skills/release-notes/` — Standalone portable release-notes and changelog compiler with disclosed `references/templates-and-filters.md`.
 - **Framework-agnostic by default:** Works across Markdown/MDX, Starlight, VitePress, Docusaurus, Mintlify, GitBook, Quarto, MkDocs, and repository READMEs; framework specifics defer to detected repo configs.
 - **Zero broken cross-skill links:** Every skill bundles its own `references/` and `scripts/` so any sub-skill can be copied or installed individually; `doc-writing` invokes `doc-audit` and `release-notes` by skill name with concise inline fallbacks if installed alone.

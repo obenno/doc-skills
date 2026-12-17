@@ -85,3 +85,7 @@ Scan diffs for these changes even when the PR lacks a `breaking` label:
 ### Keep a Changelog Variant (For Libraries / SemVer Repos)
 
 Use `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security` headings when the repository already follows `keepachangelog.com`, keeping breaking changes called out prominently with a `**Breaking:**` prefix or dedicated top callout.
+
+## Attribution
+
+Adapted from [`GitbookIO/docs-skills`](https://github.com/GitbookIO/docs-skills) (`release-notes-writer`, MIT) and [Keep a Changelog](https://keepachangelog.com/).

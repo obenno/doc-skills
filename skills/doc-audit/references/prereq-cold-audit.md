@@ -51,3 +51,7 @@ Start with the one-sentence end state, then present `Late` and `Missing` items o
 Below the table, list `Stated` and `Linked` items (one concise bullet each) so the writer sees what was already verified.
 
 **In Fix mode:** Add or update a `## Prerequisites` section before Step 1 and move `Late` items there. Insert `[writer to confirm]` anywhere the page lacks a concrete version, role name, plan tier, or URL rather than guessing.
+
+## Attribution
+
+Adapted from [`GitbookIO/docs-skills`](https://github.com/GitbookIO/docs-skills) (`prerequisite-gap-checker`, MIT), extended with facet-aware OS, container/HPC, and reference-data cues.

@@ -23,14 +23,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python for check_doc.py
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Run deterministic documentation checks
-        run: python3 skills/doc-audit/scripts/check_doc.py README.md docs/ website/src/content/docs/ --strict
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

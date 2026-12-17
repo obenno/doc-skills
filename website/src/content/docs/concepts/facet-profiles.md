@@ -50,4 +50,4 @@ Each project below composes multiple facet values cleanly with zero custom categ
 | Nextflow or Snakemake pipeline | `surface:[cli, config-schema, workflow-pipeline]` + `rigor:[data-artifact, visual-output, scientific-method]` + `delivery:[container-hpc]` + `audience:[end-user, operator]` |
 | JS visualization npm package | `surface:[code-api]` + `rigor:[visual-output]` + `delivery:[multi-target]` + `audience:[developer]` |
 | Hosted REST API service | `surface:[network-api]` + `delivery:[hosted-service]` + `audience:[developer]` |
-| Agent Skills repo (`doc-skills`) | `surface:[config-schema, cli]` + `delivery:[multi-target]` + `audience:[developer]` |
+| Agent Skills repo (`doc-skills`) | `surface:[config-schema]` + `delivery:[multi-target]` + `audience:[developer]` |

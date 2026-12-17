@@ -28,7 +28,7 @@ Install and use obenno/doc-skills for documentation tasks in this repository:
    (Offline fallback: read the local `skills/doc-writing/SKILL.md`, `skills/doc-audit/SKILL.md`, and `skills/release-notes/SKILL.md` files directly.)
 2. Choose the matching workflow:
    - Authoring, restructuring, or syncing docs with code: follow `doc-writing` (ground in source truth, profile the 4 facets in `references/facet-profiles.md`, plan IA, draft, verify code/links, then invoke `doc-audit`).
-   - Reviewing or polishing existing pages: follow `doc-audit` (run `python3 <skill-dir>/scripts/check_doc.py <paths> --strict` first, then run the requested lenses; freeze all facts, code, flags, paths, URLs, and UI labels).
+   - Reviewing or polishing existing pages: follow `doc-audit` (load only the requested lens references; freeze all facts, code, flags, paths, URLs, and UI labels).
    - Drafting changelogs or release notes: follow `release-notes` (confirm range, read diffs for vague PRs, match existing CHANGELOG.md, include 4-part breaking-change migrations and triage footer).
 3. Never invent defaults, limits, roles, versions, or benchmarks; mark missing facts `[writer to confirm]`.
 ```

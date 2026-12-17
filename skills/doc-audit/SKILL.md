@@ -11,7 +11,7 @@ description: >-
 
 # Documentation Audit & Polish
 
-Evaluate and tighten documentation pages without losing technical accuracy or house voice. Runs standalone on any Markdown/MDX docs repo or as the final gate of `doc-writing`.
+Evaluate and tighten documentation pages without losing technical accuracy or house voice. Runs standalone with zero runtime dependencies on any Markdown/MDX docs repo or as the final gate of `doc-writing`.
 
 ## Ground Rules
 
@@ -35,34 +35,21 @@ These invariants override every stylistic or optimization suggestion:
 
 ## Workflow
 
-### 1. Run Deterministic Pre-Check
+### 1. Inspect Context & Run Selected Lens Rubrics
 
-When running in a workspace with Python 3 available, execute the bundled static linter first to catch mechanical defects reliably across all target files:
+Read the target page(s) and nearby house conventions (style guide, glossary, sibling pages), then execute each selected lens using its disclosed reference file:
 
-```bash
-python3 scripts/check_doc.py <path-or-glob...>
-```
-
-Treat script output as objective baseline evidence (frontmatter length, bare headings, empty sections, section word counts, blank table cells, leading pronouns, weak link text, broken local links, high-confidence AI-tell hits).
-
-**Done when:** Baseline static findings are collected (or noted unavailable if no shell tool exists).
-
-### 2. Run Selected Lens Rubrics
-
-Execute each selected lens using its disclosed reference file:
-
-- Combine mechanical script hits with semantic judgment from the lens rubric.
-- For **Cold-Reader Prerequisite Gaps**, dispatch an isolated subagent given *only* the target page text and [references/prereq-cold-audit.md](references/prereq-cold-audit.md) whenever subagent delegation is supported.
+- For **Cold-Reader Prerequisite Gaps**, dispatch an isolated read-only subagent given *only* the target page text and [references/prereq-cold-audit.md](references/prereq-cold-audit.md) whenever subagent delegation is supported.
 - Rank findings by reader impact: factual/blocking gaps first, retrieval/discoverability defects second, prose polish third.
 
-**Done when:** Every selected lens's checklist or gate has an explicit pass/fail or finding result.
+**Done when:** Every selected lens's checklist or gate has an explicit pass/fail or finding result with exact lines or quoted passages.
 
-### 3. Deliver Report or Verified Fix
+### 2. Deliver Report or Verified Fix
 
 - **Audit mode:** Return one concise report per page ordered by impact:
-  - Summary verdict + static check table (`ID | Status | Line / Passage`).
+  - Pass/fail summary table (`ID | Status | Line / Passage`).
   - Ranked findings (`Location | Rule/Tell | Reader impact | Concrete fix`).
   - For prerequisite audits: end-state sentence, `Late`/`Missing` table (`Blocks` first), then one-line list of `Stated`/`Linked` items.
-- **Fix mode:** Apply targeted edits, re-run `scripts/check_doc.py` to confirm zero regressions on fixed mechanical checks, verify every fact and literal token survived unchanged, and return a 3–6 bullet change summary plus any `[writer to confirm]` items.
+- **Fix mode:** Apply targeted edits, re-check every failing rule and verify that every fact and literal token survived unchanged, and return a 3–6 bullet change summary plus any `[writer to confirm]` items.
 
-**Done when:** Every blocking finding is either reported with an actionable fix (Audit mode) or cleanly resolved and re-checked (Fix mode).
+**Done when:** Every blocking finding is either reported with an actionable fix (Audit mode) or cleanly resolved and re-verified (Fix mode).

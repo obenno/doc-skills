@@ -70,3 +70,7 @@ Order overview pages, Hub pages, and `README.md` by user decision value:
 - **Register every page:** Add new pages to the repo's navigation manifest (`SUMMARY.md`, sidebar config, frontmatter order, or README index) unless deliberately unlisted.
 - **Treat URLs as contracts:** Use lowercase `kebab-case` slugs describing stable concepts or tasks (avoid dates, temporary codenames, or deep fragile paths). Whenever moving or renaming a published page, record or configure permanent `301` redirects.
 - **Deprecate gracefully (Bonsai maintenance):** Place a top admonition on deprecated pages stating (1) deprecated status, (2) version/date of deprecation and planned removal, and (3) link to the replacement or migration guide. Retain through the sunset window, then redirect or prune obsolete pages instead of leaving unmaintained content to mislead users and AI retrieval.
+
+## Attribution
+
+Draws on [Diátaxis](https://diataxis.fr/), Red Hat Modular Documentation, Mark Baker's *Every Page is Page One*, and [Write the Docs](https://www.writethedocs.org/) (ARID, URL permanence, and Docs-as-Code maintenance).

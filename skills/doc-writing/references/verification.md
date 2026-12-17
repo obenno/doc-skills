@@ -39,3 +39,7 @@ Apply these `afdocs`-aligned checks only when building or auditing a docs site (
 - **Markdown availability:** Serve clean per-page `.md` mirrors (or `Accept: text/markdown` content negotiation) and advertise them via `<link rel="alternate" type="text/markdown">` or a subtle page directive so agents can discover them.
 - **Clean Markdown output:** Strip navigation chrome, anchor permalink noise, and MDX `import` statements without deleting `import` lines inside fenced code blocks.
 - **Truncation hygiene:** Split oversized reference pages that risk exceeding agent context/fetch truncation limits, and ensure critical content renders without requiring client-side JavaScript.
+
+## Attribution
+
+Site-level agent readiness checks informed by [`agent-ecosystem/afdocs`](https://github.com/agent-ecosystem/afdocs) (MIT) and the [Agent-Friendly Documentation Spec](https://agentdocsspec.com/spec/web/).

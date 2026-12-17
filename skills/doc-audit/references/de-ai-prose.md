@@ -56,3 +56,7 @@ Verify all 8 items before returning any rewrite:
 6. Each section opens with the direct answer or action.
 7. No new punctuation or phrasing habit replaced the old one.
 8. Reading the passage aloud sounds like an experienced technical writer.
+
+## Attribution
+
+Adapted from [`GitbookIO/docs-skills`](https://github.com/GitbookIO/docs-skills) (`humanizer`, MIT) and Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA 4.0).

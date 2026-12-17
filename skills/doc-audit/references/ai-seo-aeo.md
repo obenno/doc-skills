@@ -45,3 +45,7 @@ When reporting or applying fixes, order by retrieval and accuracy impact:
 3. Remaining structural checks (`A-4`, `A-5`, `A-6`, `A-7`, `A-9`, `A-10`).
 
 In Fix mode, patch only failing checks; preserve passing prose and house voice.
+
+## Attribution
+
+Adapted from [`GitbookIO/docs-skills`](https://github.com/GitbookIO/docs-skills) (`ai-readiness` and `seo-aeo-documentation`, MIT), Mark Baker's *Every Page is Page One*, and the [Google Developer Documentation Style Guide](https://developers.google.com/style).

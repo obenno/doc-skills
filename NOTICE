@@ -1,0 +1,32 @@
+doc-skills — Third-Party Notices and Attribution
+
+This repository (`obenno/doc-skills`) is licensed under the MIT License (see `LICENSE`).
+The skill instructions and reference rubrics draw on and adapt ideas from the following
+open-source projects and public technical documentation standards:
+
+1. GitBook Docs Skills (`GitbookIO/docs-skills`)
+   - Source: https://github.com/GitbookIO/docs-skills
+   - License: MIT License (Copyright GitBook Inc.)
+   - Adapted concepts: `A-1`–`A-10` AI readability check IDs, 10-test content-level SEO/AEO
+     review gate, context-isolated cold-reader prerequisite gap rubric (`Stated | Linked |
+     Late | Missing` × `Blocks | Slows`, `[writer to confirm]`), technical-docs de-AI tells
+     and literal-content freeze, and impact-grouped release notes with 4-part migration blocks.
+
+2. Wikipedia — Signs of AI writing
+   - Source: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+   - License: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+   - Adapted concepts: Catalogue of AI-writing stylistic tells in `skills/doc-audit/references/de-ai-prose.md`.
+
+3. AFDocs & Agent-Friendly Documentation Specification (`agent-ecosystem/afdocs`)
+   - Source: https://github.com/agent-ecosystem/afdocs and https://agentdocsspec.com/spec/web/
+   - License: MIT License (Dachary Carey / agent-ecosystem contributors)
+   - Informed concepts: Site-level agent readiness checks (`/llms.txt`, `.md` URL mirrors,
+     discovery directives, and single-fetch truncation hygiene) in `skills/doc-writing/references/verification.md`.
+
+4. Public Technical Documentation & Information Architecture Frameworks
+   - Diátaxis (Daniele Procida): https://diataxis.fr/
+   - Red Hat Modular Documentation Reference Guide (Concept / Procedure / Reference / Assembly)
+   - Every Page is Page One (Mark Baker, XML Press)
+   - Google Developer Documentation Style Guide: https://developers.google.com/style
+   - Write the Docs & Docs-as-Code (ARID principle, URL permanence, Bonsai deprecation/pruning): https://www.writethedocs.org/
+   - Information Architecture: For the Web and Beyond (Rosenfeld, Morville & Arango) & OASIS DITA Conditional Profiling (Faceted Classification)

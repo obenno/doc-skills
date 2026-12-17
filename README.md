@@ -11,12 +11,12 @@ Each skill lives inside its own self-contained folder under `skills/` with bundl
 | Skill | Standalone? | Primary Job | Dedicated Guide |
 |---|---|---|---|
 | [`doc-writing`](./skills/doc-writing/SKILL.md) | Yes (degrades gracefully without siblings) | Run the full 5-step documentation lifecycle from source truth and 4-facet profiling to verification and audit handoff | [Run the doc-writing workflow](./docs/doc-writing.md) |
-| [`doc-audit`](./skills/doc-audit/SKILL.md) | Yes | Audit or surgically fix existing docs across AI/SEO/AEO chunking, cold-reader prerequisites, and de-AI prose, backed by `check_doc.py` | [Audit docs with doc-audit and check_doc.py](./docs/doc-audit.md) |
+| [`doc-audit`](./skills/doc-audit/SKILL.md) | Yes | Audit or surgically fix existing docs across AI/SEO/AEO chunking, cold-reader prerequisites, and de-AI prose with zero runtime dependencies | [Audit docs with doc-audit](./docs/doc-audit.md) |
 | [`release-notes`](./skills/release-notes/SKILL.md) | Yes | Compile user-facing release notes and `CHANGELOG.md` entries from git history, PRs, tickets, and diffs | [Generate release notes with release-notes](./docs/release-notes.md) |
 
 ## Install across AI coding agents
 
-All three skills follow the standard `SKILL.md` + `references/` + `scripts/` layout supported by Antigravity, Claude Code, Codex, Gemini CLI, and Cursor.
+All three skills follow the standard pure-Markdown `SKILL.md` + `references/` layout (zero Python or Node runtime dependencies) supported by Antigravity, Claude Code, Codex, Gemini CLI, and Cursor.
 
 To install all three skills into a project workspace, copy the skill folders into `.agents/skills/`:
 
@@ -58,7 +58,12 @@ Each directory below has a single responsibility so contributors and agents can 
 | Path | Contents |
 |---|---|
 | `skills/doc-writing/` | Main lifecycle `SKILL.md` plus `facet-profiles.md`, `ia-and-types.md`, `authoring-standards.md`, and `verification.md` |
-| `skills/doc-audit/` | Standalone audit `SKILL.md`, `ai-seo-aeo.md`, `prereq-cold-audit.md`, `de-ai-prose.md`, and `scripts/check_doc.py` |
+| `skills/doc-audit/` | Standalone audit `SKILL.md`, `ai-seo-aeo.md`, `prereq-cold-audit.md`, and `de-ai-prose.md` |
 | `skills/release-notes/` | Standalone changelog `SKILL.md` and `templates-and-filters.md` |
 | `docs/` | Dedicated guides for [doc-writing](./docs/doc-writing.md), [doc-audit](./docs/doc-audit.md), and [release-notes](./docs/release-notes.md) |
 | `research/` | Primary-source audits: [GitBook Docs AI Toolkit analysis](./research/gitbook-docs-ai-toolkit.md) and [Documentation IA and writing best practices](./research/docs-ia-and-writing-best-practices.md) |
+| `NOTICE` | Third-party attributions and source credits (`GitbookIO/docs-skills`, Wikipedia *Signs of AI writing*, `afdocs`, Diátaxis, Red Hat Modular Docs, EPPO, Google Style Guide, Write the Docs, Rosenfeld & Morville) |
+
+## License and attribution
+
+Licensed under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) for full third-party attributions and referenced documentation standards.
