@@ -1,0 +1,41 @@
+# Technical Verification & Freshness Checklist
+
+Use this reference in Step 4 of `doc-writing` to verify every claim, code sample, link, and (when in scope) site-level agent endpoint against reality.
+
+## 1. Codebase & Schema Drift Verification
+
+Confirm every documented symbol and behavior directly against the repository:
+
+- **API / SDK signatures:** Match function names, parameter names, types, optionality, return shapes, and thrown error codes to exported definitions or type declarations.
+- **CLI commands & flags:** Compare documented commands, subcommands, flags, short aliases, env vars, and defaults against the parser definition or live `--help` output.
+- **Configuration & schemas:** Verify config keys, nesting, accepted enum values, default values, and units (e.g., seconds vs milliseconds) against schema files or source constants.
+- **OpenAPI / JSON Schema (if present):** Diff documented endpoints, HTTP methods, status codes, auth headers, and request/response bodies against the spec file.
+- **Error messages & troubleshooting:** Verify quoted error strings and exit codes match actual code output verbatim.
+
+Flag any discrepancy between existing docs and code; update stale claims within scope and report out-of-scope contradictions.
+
+## 2. Code Sample Execution
+
+Verify every new or modified code sample and shell command:
+
+- **Run when possible:** Execute CLI commands, scripts, or test snippets in an isolated temp directory or test harness. Confirm exit code `0` and that documented output matches real output.
+- **Check language tooling:** When execution requires external services or credentials unavailable locally, run available static checks (`tsc --noEmit`, `python -m py_compile`, `jq`, `yaml`/`json` parse, `cargo check`, `go vet`, etc.).
+- **Check completeness:** Ensure examples show realistic inputs, error handling, and resource cleanup where production usage requires it, and contain zero real secrets or private internal names.
+- **Report untestable samples:** Explicitly list any snippet that could not be executed (and why) in the final delivery summary.
+
+## 3. Structural, Link & Terminology Checks
+
+- **Local links & anchors:** Verify every relative file link resolves to an existing path and every `#anchor` matches an actual heading slug.
+- **Navigation registration:** Confirm every new page is referenced in the site navigation (`SUMMARY.md`, sidebar config, or index page) unless deliberately unlisted.
+- **Terminology & glossary:** Check product names, feature names, and capitalization against the repo glossary or existing canonical pages.
+- **Public-repo hygiene (for public docs):** When publishing public docs from a broader workspace, scan touched docs for unintended private repo names, internal hostnames, or local paths.
+- **Docs build check:** If the repo defines a docs build or lint script (e.g., `npm run build`, `mkdocs build --strict`, `quarto render`), run it and confirm zero build errors or unknown-language warnings.
+
+## 4. Site-Level Agent Readiness (Only When Site Config Is in Scope)
+
+Apply these `afdocs`-aligned checks only when building or auditing a docs site (skip for single-page prose edits):
+
+- **Machine-readable index:** Publish `/llms.txt` (and optionally `/llms-full.txt` or nested `llms.txt` if the index grows past ~50K chars) listing canonical pages with concise descriptions.
+- **Markdown availability:** Serve clean per-page `.md` mirrors (or `Accept: text/markdown` content negotiation) and advertise them via `<link rel="alternate" type="text/markdown">` or a subtle page directive so agents can discover them.
+- **Clean Markdown output:** Strip navigation chrome, anchor permalink noise, and MDX `import` statements without deleting `import` lines inside fenced code blocks.
+- **Truncation hygiene:** Split oversized reference pages that risk exceeding agent context/fetch truncation limits, and ensure critical content renders without requiring client-side JavaScript.
