@@ -54,6 +54,8 @@ Order overview pages, Hub pages, and `README.md` by user decision value:
 3. **Supported targets & distribution channels** (OS, runtimes, package registries, containers).
 4. **High-level architecture** — show user-facing data flow and boundaries; keep internal file paths and private helper symbols in a dedicated contributor doc.
 
+- **Optional (re-implementations & ports):** When the software re-implements, ports, or wraps an existing tool or published method, consider adding a brief attribution on the overview or `README` (upstream link, parity/differences, and non-affiliation if unofficial), while keeping full license notices and citations in `NOTICE`/`LICENSE` or an attribution section.
+
 ## 5. Splitting vs. Consolidating Pages
 
 - **Split a page when:**
