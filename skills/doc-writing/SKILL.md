@@ -31,7 +31,7 @@ Run steps 1–5 in order. Complete each step's exit criterion before moving on.
 Inspect the workspace before drafting:
 
 - Locate existing docs, navigation config, style guides, glossaries, and 2–3 representative pages to absorb house voice and frontmatter conventions.
-- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, and tests.
+- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, publishing manifests/release workflows, and tests.
 - Read [references/facet-profiles.md](references/facet-profiles.md) and profile the software across the 4 orthogonal facets (**Interaction Surface**, **Output & Rigor**, **Delivery & Runtime**, **Audience**). Compose only the matching facet rules (and apply multi-audience routing when 2+ audiences apply).
 
 **Done when:** Active facet profile is identified, every planned claim maps to a verified file/source (or `[writer to confirm]`), and house conventions are known.
@@ -61,7 +61,7 @@ Read [references/verification.md](references/verification.md) to validate techni
 
 - Check every API signature, CLI flag, config key, default value, UI label, schema field, and error message against the codebase or build.
 - Run or statically verify new and modified code samples, CLI commands, and test profiles where the environment allows; confirm realistic inputs, outputs, and teardown/error paths.
-- Check relative links, anchors, navigation registration, terminology consistency, standalone behavior of any copy-paste agent prompts (first action, permission boundary, deliverable, linked doc version), and (when site-level work is requested) agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors).
+- Check relative links, anchors, navigation registration, terminology consistency, standalone behavior of any copy-paste agent prompts (verified channels/doc anchor, autonomous pre-flight/install/verify flow, narrow escalation & stop rules, linked doc version), and (when site-level work is requested) agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors).
 
 **Done when:** Every verifiable command, example, symbol, and local link passes; anything that cannot be executed in the current environment is reported explicitly.
 
