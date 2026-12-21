@@ -50,9 +50,11 @@ Follow the repository's existing docs layout whenever one exists. When organizin
 Order overview pages, Hub pages, and `README.md` by user decision value:
 
 1. **What it is, who it is for, and boundaries** (qualification, compatibility, or safety disclaimers).
-2. **Audience / entry-point routing** — when serving multiple audiences or exposing multiple adapters/targets, provide an upfront comparison table explaining *what* each is, *why* the split exists, and *when to choose* it.
+2. **Audience / entry-point routing** — when serving multiple audiences or exposing multiple adapters/targets, provide an upfront comparison table explaining *what* each is, *why* the split exists, and *when to choose* it. When offering copy-paste AI agent prompts on a `README`, Hub, or agent guide, place separate clearly labeled entries for **Use with an AI agent** (first when end users are served), **Developer integration**, and **Deploy / administer** (when applicable) so readers choose their intended deliverable before copying.
 3. **Supported targets & distribution channels** (OS, runtimes, package registries, containers).
 4. **High-level architecture** — show user-facing data flow and boundaries; keep internal file paths and private helper symbols in a dedicated contributor doc.
+
+- **Optional (re-implementations & ports):** When the software re-implements, ports, or wraps an existing tool or published method, consider adding a brief attribution on the overview or `README` (upstream link, parity/differences, and non-affiliation if unofficial), while keeping full license notices and citations in `NOTICE`/`LICENSE` or an attribution section.
 
 ## 5. Splitting vs. Consolidating Pages
 

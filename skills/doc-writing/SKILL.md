@@ -31,7 +31,7 @@ Run steps 1–5 in order. Complete each step's exit criterion before moving on.
 Inspect the workspace before drafting:
 
 - Locate existing docs, navigation config, style guides, glossaries, and 2–3 representative pages to absorb house voice and frontmatter conventions.
-- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, and tests.
+- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, publishing manifests/release workflows, and tests.
 - Read [references/facet-profiles.md](references/facet-profiles.md) and profile the software across the 4 orthogonal facets (**Interaction Surface**, **Output & Rigor**, **Delivery & Runtime**, **Audience**). Compose only the matching facet rules (and apply multi-audience routing when 2+ audiences apply).
 
 **Done when:** Active facet profile is identified, every planned claim maps to a verified file/source (or `[writer to confirm]`), and house conventions are known.
@@ -41,9 +41,9 @@ Inspect the workspace before drafting:
 When creating pages, reorganizing navigation, deprecating content, or deciding whether to split or merge pages, read [references/ia-and-types.md](references/ia-and-types.md).
 
 - Assign **one primary intent** and **one document type** per page (**Tutorial**, **How-To**, **Concept**, **Reference**, **Troubleshooting**, **Hub/Assembly**, or **README**; small repos ≤6 docs may combine separated `H2` sections rather than splitting into thin stubs).
-- Fit the page into the repo's topology (or pick a scale-adaptive greenfield tree capped at 3 navigation levels), map canonical links, and plan stable `kebab-case` URLs and redirects for any moved or deprecated pages.
+- Fit the page into the repo's topology (or pick a scale-adaptive greenfield tree capped at 3 navigation levels), map canonical links, plan stable `kebab-case` URLs and redirects for any moved or deprecated pages, and—when including copy-paste agent prompts—identify each distinct user goal and its expected deliverable.
 
-**Done when:** Target file path(s), doc type, audience track, primary intent, heading outline, canonical link targets, and any redirect/deprecation actions are settled.
+**Done when:** Target file path(s), doc type, audience track, primary intent, heading outline, canonical link targets, agent-prompt goals/deliverables (when applicable), and any redirect/deprecation actions are settled.
 
 ### 3. Draft Grounded Content
 
@@ -61,7 +61,7 @@ Read [references/verification.md](references/verification.md) to validate techni
 
 - Check every API signature, CLI flag, config key, default value, UI label, schema field, and error message against the codebase or build.
 - Run or statically verify new and modified code samples, CLI commands, and test profiles where the environment allows; confirm realistic inputs, outputs, and teardown/error paths.
-- Check relative links, anchors, navigation registration, terminology consistency, and (when site-level work is requested) agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors).
+- Check relative links, anchors, navigation registration, terminology consistency, standalone behavior of any copy-paste agent prompts (verified channels/doc anchor, autonomous pre-flight/install/verify flow, narrow escalation & stop rules, linked doc version), and (when site-level work is requested) agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors).
 
 **Done when:** Every verifiable command, example, symbol, and local link passes; anything that cannot be executed in the current environment is reported explicitly.
 
