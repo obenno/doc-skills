@@ -29,7 +29,7 @@ Every `release-notes` run returns ready-to-paste release notes (or edits `CHANGE
 
 - **Excluded as internal:** Changes omitted from user-facing notes so you can verify nothing user-visible was dropped.
 - **Needs confirmation:** Entries whose user impact or scope could not be proven from commits or diffs.
-- **Docs gaps:** New capabilities lacking documentation pages and breaking changes lacking a migration guide.
+- **Docs gaps:** New capabilities lacking documentation pages, breaking changes lacking a migration guide, and deployed-docs parity flags when live docs URLs, version pins, or `/llms.txt` lag behind the released tag.
 
 ## Example prompts
 

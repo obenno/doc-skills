@@ -30,6 +30,7 @@ Verify every new or modified code sample and shell command:
 - **Terminology & glossary:** Check product names, feature names, and capitalization against the repo glossary or existing canonical pages.
 - **Public-repo hygiene (for public docs):** When publishing public docs from a broader workspace, scan touched docs for unintended private repo names, internal hostnames, or local paths.
 - **Docs build check:** If the repo defines a docs build or lint script (e.g., `npm run build`, `mkdocs build --strict`, `quarto render`), run it and confirm zero build errors or unknown-language warnings.
+- **Release & deployed-docs parity (when syncing a release or live site):** Compare the latest released tag and manifest version (`package.json`, `Cargo.toml`, `pyproject.toml`) against version pins, install commands, and copy-paste prompts in `README` and docs. When a published docs site exists, confirm the docs deploy workflow succeeded for the release commit/tag and check that live pages (and `/llms.txt` or `.md` mirrors, if served) match the released version—flagging stale deploys or workflows that miss tag-only releases.
 
 ## 4. Copy-Paste Agent Prompt Verification (When Agent Prompts Are Present)
 
