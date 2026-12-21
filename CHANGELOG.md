@@ -2,6 +2,13 @@
 
 All user-facing changes to `obenno/doc-skills` are documented in this file.
 
+## v0.1.1 — 2026-12-21
+
+### Improved
+
+- **Release & deployed-docs parity check (`doc-writing`):** Added a post-release verification check in `skills/doc-writing/references/verification.md` to compare the latest released tag and manifest versions against `README`, docs, and copy-paste agent prompts, confirm the docs deploy workflow succeeded for the release commit/tag, and verify live pages and `/llms.txt`/`.md` mirrors match the released version. See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+- **Deployed-docs drift flagging (`release-notes`):** Extended the `Docs gaps` triage footer in `release-notes` to flag live docs URLs, version pins, or `/llms.txt` endpoints that lag behind a new release tag. See [Generate release notes with release-notes](https://obenno.github.io/doc-skills/skills/release-notes/).
+
 ## v0.1.0 — 2026-12-21
 
 Initial tagged release of the portable, pure-Markdown documentation Agent Skill suite (`doc-writing`, `doc-audit`, and `release-notes`) and hosted documentation site.
