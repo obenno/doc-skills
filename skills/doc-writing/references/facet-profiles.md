@@ -44,6 +44,7 @@ Select **all applicable values** across the four orthogonal facets, then compose
 
 ### `visual-output` (Charts, Canvas/SVG/WebGL, UI Components, Reports)
 - **Must-have docs:** Visual-first gallery pairing rendered previews directly with minimal producing code, container sizing and responsiveness requirements (`width`/`height`, resize observers), theming/dark mode, and accessibility (keyboard navigation, ARIA, alt text).
+- **Optional (interactive playground):** When the library runs directly in the browser (JS/WASM/Canvas/WebGL), consider adding a lazy-loaded docs playground. Inspect existing repo examples, demos, and test fixtures first and reuse them whenever suitable (creating new minimal labeled sample data only if none exist or repo fixtures are too large for browser loading), paired with copyable producing code, optional client-side file input, and literal text/code fallbacks so `.md` mirrors and `/llms.txt` stay complete without JS.
 - **Verify:** Confirm visual previews match current code, check sizing/SSR caveats, and verify alt text describes the visual data.
 
 ### `data-artifact` (Structured Files, Formats, Scientific/Analytical Outputs)
@@ -63,6 +64,7 @@ Select **all applicable values** across the four orthogonal facets, then compose
 
 ### `multi-target` (Multi-Runtime, WASM/Workers, Cross-Language, Cross-Agent)
 - **Must-have docs:** Upfront **Target & Entry-Point Selection Matrix** explaining *what* each target/adapter is, *why* the split exists, and *when to choose* it; target feature-parity table; runtime-specific integration notes (Node/Bun vs. browser/Vite bundlers, Web Worker batching, SSR/hydration `window` guards, `.wasm`/`.gz` MIME/`Content-Encoding`/COOP-COEP/CSP hosting headers).
+- **Optional (browser playground):** When a browser/WASM target exists, consider an isolated, lazy-loaded live playground for genuinely browser-runnable features—reusing existing repo demos/fixtures first before authoring new toy data (keeping Node-only or native APIs as static runnable snippets or external sandbox links, paired with literal docs for agents).
 
 ### `container-hpc` (Conda/Bioconda, Docker, Singularity/Apptainer, HPC/Cloud Batch)
 - **Must-have docs:** Environment/container profiles, pinned image/package tags, HPC/cloud executor configs (`SLURM`, `PBS`, `AWS Batch`), offline/air-gapped container & reference-database caching, and CPU/RAM/disk/GPU sizing guidance.

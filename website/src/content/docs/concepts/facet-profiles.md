@@ -28,7 +28,7 @@ In Step 1 of `doc-writing`, the agent selects all matching values across four in
 | Facet | Controlled Values (Multi-Select) | Documentation Rules Triggered |
 |---|---|---|
 | Interaction Surface | `gui`, `cli`, `code-api`, `network-api`, `config-schema`, `workflow-pipeline` | Required sections, copyable examples, DAG/samplesheet specs, and source-truth verification targets |
-| Output and Rigor | `visual-output`, `data-artifact`, `scientific-method` | Visual-first preview galleries, output field schemas, coordinate/null conventions, scope disclaimers, toy test datasets, and citations |
+| Output and Rigor | `visual-output`, `data-artifact`, `scientific-method` | Visual-first preview galleries (plus optional browser playgrounds), output field schemas, coordinate/null conventions, scope disclaimers, toy test datasets, and citations |
 | Delivery and Runtime | `os-installed`, `multi-target`, `container-hpc`, `hosted-service` | OS install/permission matrices, upfront entry-point selection tables, WASM/Worker/SSR/MIME notes, or Conda/Docker/Singularity/HPC profiles |
 | Audience | `end-user`, `developer`, `operator` | Plain domain vs. code-first tone, assumed knowledge boundaries, and upfront multi-audience track routing |
 
