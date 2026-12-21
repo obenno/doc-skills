@@ -62,6 +62,7 @@ Each directory below has a single responsibility so contributors and agents can 
 | `skills/release-notes/` | Standalone changelog `SKILL.md` and `templates-and-filters.md` |
 | `docs/` | Dedicated guides for [doc-writing](./docs/doc-writing.md), [doc-audit](./docs/doc-audit.md), and [release-notes](./docs/release-notes.md) |
 | `research/` | Primary-source audits: [GitBook Docs AI Toolkit analysis](./research/gitbook-docs-ai-toolkit.md) and [Documentation IA and writing best practices](./research/docs-ia-and-writing-best-practices.md) |
+| [`CHANGELOG.md`](./CHANGELOG.md) | User-facing release notes and version history starting at `v0.1.0` |
 | `NOTICE` | Third-party attributions and source credits (`GitbookIO/docs-skills`, Wikipedia *Signs of AI writing*, `afdocs`, Diátaxis, Red Hat Modular Docs, EPPO, Google Style Guide, Write the Docs, Rosenfeld & Morville) |
 
 ## License and attribution

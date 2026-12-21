@@ -7,13 +7,14 @@
 - Fields: `D:` decision+why | `C:` invariants/contracts | `F:` files | `V:` validation | `L:` limits/next
 
 ## STATE
-- Repo: `https://github.com/obenno/doc-skills` | Docs URL: `https://obenno.github.io/doc-skills`
+- Repo: `https://github.com/obenno/doc-skills` | Docs URL: `https://obenno.github.io/doc-skills` | Latest release: `v0.1.0`
 - Branches: `dev` (shared integration), `main` (live `skills.sh` + GitHub Pages release branch; merge verified `dev` only + tag every release tip `vX.Y.Z`)
 - Skills (`skills/`): 100% pure Markdown, zero runtime deps — `doc-writing` (84L + 4 refs), `doc-audit` (55L + 3 refs), `release-notes` (61L + 1 ref); each ref carries standalone `## Attribution`
 - Website (`website/`): Astro 7 + Starlight + `starlight-llms-txt` + client-side Sätteri-safe Mermaid v11.17.2 + raw `.md` mirrors (`src/integrations/markdown-mirrors.mjs`)
 - Active invariants: isolated `website/package.json`; zero Python/runtime deps in `skills/` or CI; zero broken local links; root `NOTICE` + standalone ref attributions; `/llms.txt`, `/llms-full.txt`, `/llms-small.txt`, and `<slug>.md` emitted clean; copy-paste agent prompts scoped one-per-user-goal, autonomous-by-default, grounded in repo-verified channels/docs with narrow escalation & 2-try stop; release rules enforced in `AGENTS.md`
 
 ## LOG
+- 2026-12-21T11:57Z D009[A][DOC][F]: D:Added root `CHANGELOG.md` starting at `v0.1.0` (linked from `README.md`) and prepared verified `dev`->`main` release + `v0.1.0` tag + GitHub Release | C:Initial tagged release `v0.1.0` ships pure-Markdown skills, autonomous repo-grounded prompts, optional attribution/playground guidance, and Astro Starlight site | F:CHANGELOG.md,README.md,DEVELOPMENT.md | V:astro build 0 err/9p/8 .md + pure-md | L:-
 - 2026-12-21T11:22Z D008[A][SKL][D]: D:Added optional browser/WASM interactive playground guidance under `visual-output` and `multi-target` facets; synced website concept page | C:Optional, lazy-loaded, reuse repo examples/fixtures before creating toy data, Node-only honesty, literal `.md`/`llms.txt` fallback | F:skills/doc-writing/references/facet-profiles.md,website/src/content/docs/concepts/facet-profiles.md | V:astro build 0 err/9p/8 .md + pure-md | L:-
 - 2026-12-18T02:22Z D007[A][SKL][D]: D:Added brief optional attribution recommendation for re-implementations/ports on overview/README pages in `ia-and-types.md` (recommendation, not requirement) | C:Full license notices/citations stay in NOTICE/LICENSE or attribution section | F:skills/doc-writing/references/ia-and-types.md,DEVELOPMENT.md | V:file review + pure-md check | L:-
 - 2026-12-17T23:59Z D006[A][SKL][F]: D:Upgraded agent prompts to autonomous repo-grounded protocols (verified channels, doc anchor, non-interactive install, verify, 2-try stop, narrow escalation); rewrote agents.md | C:80-160w, verified channels only, pause on ambiguity/risk/2-try stop | F:skills/doc-writing/**,skills/doc-audit/references/ai-seo-aeo.md,docs/doc-writing.md,website/src/content/docs/** | V:astro build 0 err/9p/8 .md + pure-md | L:-
