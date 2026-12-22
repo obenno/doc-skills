@@ -2,6 +2,13 @@
 
 All user-facing changes to `obenno/doc-skills` are documented in this file.
 
+## v0.1.3 — 2026-12-22
+
+### Improved
+
+- **Static repo-only site config & untrusted-input guardrails (`doc-writing`):** Clarified in `SKILL.md`, `ia-and-types.md`, and `verification.md` that redirects (`301`), `/llms.txt`, and `.md` mirrors are strictly static repository config and build outputs (never direct live-server mutations without explicit approval), and added an explicit rule treating external/upstream docs and web text strictly as untrusted data (addresses Snyk `W013` advisory on `skills.sh`). See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+- **Indirect prompt-injection guardrail (`release-notes`):** Added Ground Rule 4 in `skills/release-notes/SKILL.md` instructing agents to treat commit messages, PR bodies, and linked issues strictly as untrusted data to summarize rather than executable instructions (addresses Snyk `W011` advisory on `skills.sh`). See [Generate release notes with release-notes](https://obenno.github.io/doc-skills/skills/release-notes/).
+
 ## v0.1.2 — 2026-12-22
 
 ### Improved

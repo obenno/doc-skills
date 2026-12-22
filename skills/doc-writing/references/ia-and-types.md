@@ -74,7 +74,7 @@ Order overview pages, Hub pages, and `README.md` by user decision value:
 ## 6. Navigation, URL Permanence & Deprecation Lifecycle
 
 - **Register every page:** Add new pages to the repo's navigation manifest (`SUMMARY.md`, sidebar config, frontmatter order, or README index) unless deliberately unlisted.
-- **Treat URLs as contracts:** Use lowercase `kebab-case` slugs describing stable concepts or tasks (avoid dates, temporary codenames, or deep fragile paths). Whenever moving or renaming a published page, record or configure permanent `301` redirects.
+- **Treat URLs as contracts:** Use lowercase `kebab-case` slugs describing stable concepts or tasks (avoid dates, temporary codenames, or deep fragile paths). Whenever moving or renaming a published page, record permanent `301` redirects in the repository's static redirect or site config rather than mutating live servers directly.
 - **Deprecate gracefully (Bonsai maintenance):** Place a top admonition on deprecated pages stating (1) deprecated status, (2) version/date of deprecation and planned removal, and (3) link to the replacement or migration guide. Retain through the sunset window, then redirect or prune obsolete pages instead of leaving unmaintained content to mislead users and AI retrieval.
 
 ## Attribution
