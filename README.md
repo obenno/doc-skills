@@ -6,7 +6,7 @@ Browse the rendered documentation site at [obenno.github.io/doc-skills](https://
 
 ## Choose a skill or install the full suite
 
-Each skill lives inside its own self-contained folder under `skills/` with bundled disclosed references and scripts, so you can install the entire lifecycle suite or pick any standalone sub-skill.
+Each skill lives inside its own self-contained folder under `skills/` with bundled disclosed references, so you can install the entire lifecycle suite or pick any standalone sub-skill.
 
 | Skill | Standalone? | Primary Job | Dedicated Guide |
 |---|---|---|---|

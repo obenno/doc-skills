@@ -27,7 +27,7 @@ Every run returns ready-to-paste release notes (or applies updates directly to `
 
 - **Excluded as internal:** Omitted engineering changes so you can verify nothing user-visible was filtered out.
 - **Needs confirmation:** Entries whose user impact or scope could not be proven from available sources.
-- **Docs gaps:** New features lacking docs pages, breaking changes lacking a migration guide, and deployed-docs parity flags when live docs URLs, version pins, or `/llms.txt` lag behind the released tag.
+- **Docs gaps:** New features lacking docs pages, breaking changes lacking a migration guide, channel-truth mismatches against actual release workflow artifacts, and deployed-docs parity flags when live docs URLs, version pins, or `/llms.txt` lag behind the released tag.
 
 ## Example prompts
 

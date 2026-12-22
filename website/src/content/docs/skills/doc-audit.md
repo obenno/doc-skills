@@ -18,9 +18,9 @@ Ask for **Audit mode** (read-only ranked report, the default) or **Fix mode** (t
 
 | Lens | Disclosed Reference | Primary Focus | Exit Gate / Output |
 |---|---|---|---|
-| AI Chunking and SEO/AEO | `references/ai-seo-aeo.md` | RAG retrieval, search intent, standalone EPPO passages, heading grammar, condition-before-instruction | `A-1`–`A-10` pass/fail table + 10-test SEO/AEO gate |
-| Cold-Reader Prerequisite Gaps | `references/prereq-cold-audit.md` | Missing accounts, OS permissions, containers, reference DBs, `.bai`/`.tbi` indexes, or setup steps on task pages | End-state sentence + `Late`/`Missing` table (`Blocks` first) + `[writer to confirm]` |
-| Human Voice and De-AI Prose | `references/de-ai-prose.md` | Stripping promotional vocab, filler intros/outros, hedging stacks, and AI residue from docs, READMEs, and changelogs | Ranked tells or clean rewrite + 8-point fact-preservation self-check |
+| AI Chunking and SEO/AEO | `references/ai-seo-aeo.md` | RAG retrieval, search intent, standalone EPPO passages, heading grammar, non-empty sections (no stacked headings or cold tables), decision rationale, and out-of-scope handoffs | `A-1`–`A-10` pass/fail table + 10-test SEO/AEO gate |
+| Cold-Reader Prerequisite Gaps | `references/prereq-cold-audit.md` | Missing accounts, OS permissions, containers, reference DBs, `.bai`/`.tbi` indexes, input-data hygiene invariants, or setup steps on task pages | End-state sentence + `Late`/`Missing` table (`Blocks` first) + `[writer to confirm]` |
+| Human Voice and De-AI Prose | `references/de-ai-prose.md` | Stripping promotional vocab, numeric bold/backtick spam in tables, methodology-first openings, stiff headings, filler intros/outros, and hedging stacks from docs, READMEs, and changelogs | Ranked tells or clean rewrite + 8-point fact-preservation self-check |
 
 When you request a full audit without naming lenses, `doc-audit` runs **AI Chunking and SEO/AEO** plus **Human Voice** on every page and adds **Cold-Reader Prerequisite Gaps** on task pages.
 

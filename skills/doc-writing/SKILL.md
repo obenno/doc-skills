@@ -31,7 +31,7 @@ Run steps 1–5 in order. Complete each step's exit criterion before moving on.
 Inspect the workspace before drafting:
 
 - Locate existing docs, navigation config, style guides, glossaries, and 2–3 representative pages to absorb house voice and frontmatter conventions.
-- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, publishing manifests/release workflows, and tests.
+- Read the authoritative sources for the subject: public entry points, CLI `--help` or argument parsers, config schemas, OpenAPI/JSON schemas, types, pipelines, publishing manifests/release workflows, and tests. When reimplementing, porting, or wrapping an existing tool, also inspect the upstream tool's primary tutorial/wiki/README to catch expected surrounding workflows and migration gaps.
 - Read [references/facet-profiles.md](references/facet-profiles.md) and profile the software across the 4 orthogonal facets (**Interaction Surface**, **Output & Rigor**, **Delivery & Runtime**, **Audience**). Compose only the matching facet rules (and apply multi-audience routing when 2+ audiences apply).
 
 **Done when:** Active facet profile is identified, every planned claim maps to a verified file/source (or `[writer to confirm]`), and house conventions are known.
@@ -61,15 +61,15 @@ Read [references/verification.md](references/verification.md) to validate techni
 
 - Check every API signature, CLI flag, config key, default value, UI label, schema field, and error message against the codebase or build.
 - Run or statically verify new and modified code samples, CLI commands, and test profiles where the environment allows; confirm realistic inputs, outputs, and teardown/error paths.
-- Check relative links, anchors, navigation registration, terminology consistency, standalone behavior of any copy-paste agent prompts (verified channels/doc anchor, autonomous pre-flight/install/verify flow, narrow escalation & stop rules, linked doc version), and (when site-level work is requested) agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors).
+- Check relative links, anchors, navigation registration, terminology consistency, publishing-channel truth across all repo install hints, standalone behavior of any copy-paste agent prompts (verified channels/doc anchor, autonomous pre-flight/install/verify flow, narrow escalation & stop rules, linked doc version), and—when site-level work is requested—agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors) plus real-browser visual checks for rendered diagrams and wide tables.
 
 **Done when:** Every verifiable command, example, symbol, and local link passes; anything that cannot be executed in the current environment is reported explicitly.
 
 ### 5. Audit, Polish & Release Handoff
 
-- **Run final audit:** Invoke the `doc-audit` skill on the created or edited pages:
-  - Always run the **AI/SEO/AEO** and **Human Voice** lenses.
-  - Always run the **Cold-Reader Prerequisite** lens on Tutorials, How-Tos, Quickstarts, and Setup guides.
+- **Run final audit (required gate):** Invoke the `doc-audit` skill on the created or edited pages by reading and executing the applicable `doc-audit/references/*.md` lens files (reading `doc-audit/SKILL.md` alone does not execute the audit):
+  - Always run the **AI/SEO/AEO** (`ai-seo-aeo.md`) and **Human Voice** (`de-ai-prose.md`) lenses.
+  - Always run the **Cold-Reader Prerequisite** (`prereq-cold-audit.md`) lens on Tutorials, How-Tos, Quickstarts, and Setup guides—dispatching an isolated read-only subagent whenever supported.
 - **Release notes:** When the user also wants changelog or release notes for the change, invoke the `release-notes` skill.
 - **Standalone fallback (if `doc-audit` is unavailable):** Confirm (a) frontmatter description is 50–160 chars, (b) opening ≤2 sentences state what the page is and who it is for, (c) headings are context-free and never consecutive without content, (d) paragraphs name their subject instead of leading with "It"/"This"/"They", (e) link text names its destination, (f) tables have headers and no blank cells, (g) task pages list every assumed account/tool/credential/env/data prerequisite before Step 1, and (h) promotional hype, filler intros/outros, and hedging stacks are stripped while keeping all facts intact.
 
@@ -80,5 +80,6 @@ Read [references/verification.md](references/verification.md) to validate techni
 Apply edits to the target files (or return clean Markdown if the user asked for a draft only), then report concisely:
 
 - Active facet profile, files created or updated, and their doc types.
-- Verification run (commands/examples tested, build/link check status).
+- Verification run (commands/examples tested, channel/build/link check status).
+- Audit summary (lenses executed, blocking issues fixed, and any lens skipped with reason).
 - Any `[writer to confirm]` items, source contradictions, or follow-up docs gaps discovered.
