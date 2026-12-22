@@ -33,6 +33,9 @@ Tells are signals, not automatic errors—a single instance rarely matters, and 
 | **Uniform rhythm** | Every sentence 15–20 words in identical S-V-O shape; every paragraph exactly three sentences | Combine or split sentences by meaning. |
 | **Decoration overuse** | Multiple em dashes per paragraph; bold on every phrase or bullet lead-in; emoji in headings/bullets; thin 2-sentence headings | Use commas/colons/periods; bold UI labels and genuine warnings only; drop decorative emoji; merge thin sections. |
 | **Over-bulleted prose** | Continuous explanation or trade-offs chopped into fragment bullets with bold lead-ins repeating the heading | Write connected sentences; keep lists for parallel items, options, and steps. |
+| **Numeric & table formatting spam** | Decorative bold on every metric/winning table cell (`**0.156**`, `**12.78×**`, `**100%**`) or inline backticks around plain prose counts (`` `202` blocks ``, `` `1,101,780` rows ``) | Use plain aligned numbers; reserve backticks strictly for commands, flags, file paths, symbols, identifiers, and commit SHAs. |
+| **Methodology-first & cold tables** | Opening benchmark/evaluation sections with hardware specs or commit hashes before the headline result, or dropping a table directly under a heading with zero framing | Lead with the plain-English takeaway and causal explanation (*why* it is faster or differs), then place hardware pins and tables below. |
+| **Stiff bureaucratic headings** | Noun-stack labels (*"Validated genome-scale datasets"*, *"Documented expected non-bug differences"*) | Use direct plain-English headings (*"Datasets tested"*, *"Where outputs intentionally differ"*). |
 
 ### Doc-Adjacent Patterns
 
@@ -49,7 +52,7 @@ Tells are signals, not automatic errors—a single instance rarely matters, and 
 Verify all 8 items before returning any rewrite:
 
 1. Every original fact, number, limit, condition, warning, and exception remains present; zero new claims invented.
-2. Code blocks, inline code, commands, flags, URLs, UI labels, field names, and frontmatter are verbatim unchanged.
+2. Code blocks, technical inline code (commands, flags, versions, paths, symbols, commit SHAs), URLs, UI labels, field names, and frontmatter are verbatim unchanged (only accidental backticks on plain prose counts may be stripped).
 3. Product and glossary terminology matches the original and repo conventions.
 4. House style takes precedence wherever it conflicts with this lens.
 5. Helpful steps, reference tables, admonitions, and navigation headings remain intact.

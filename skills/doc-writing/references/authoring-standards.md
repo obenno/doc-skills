@@ -4,7 +4,7 @@ Use this reference in Step 3 of `doc-writing` to draft clear, accurate, chunk-sa
 
 ## 1. Voice, Directness & Instruction Order
 
-- **Lead with the answer or outcome:** State what the feature does, what the reader achieves, or the direct answer in the opening 1–2 sentences of the page and each section. Place history and rationale after the answer.
+- **Lead with the answer or outcome:** State what the feature does, what the reader achieves, or the direct answer in the opening 1–2 sentences of the page and each section. Place history, methodology, and rationale after the answer (on benchmark or evaluation pages, open with the plain-English takeaway and *why* it behaves that way before hardware specs or tables).
 - **Condition before instruction:** Place the qualifying condition at the start of the sentence (*"To skip validation, pass `--no-verify`"* or *"On macOS, run..."*) so readers can skip irrelevant steps immediately before reading the action.
 - **Active voice, second person, imperative steps:** Write *"Run `cli init` to create a config file"* and *"Select **Save**"* rather than passive narration.
 - **Plain, specific vocabulary:** Use concrete verbs (*use*, *lets you*, *reduces build time by 40%*) over vague adjectives (*robust*, *seamless*, *powerful*, *streamline*, *leverage*).
@@ -27,9 +27,9 @@ AI assistants and skimming readers both consume individual sections out of order
 
 - **Code blocks:** Always tag the fence language (`bash`, `ts`, `python`, `json`, `yaml`). Use realistic, copyable examples that include imports, error handling, or teardown when real usage requires them. Label placeholders clearly (`<API_KEY>`) and explain expected outputs and constraints nearby.
 - **Commands & outputs:** Separate commands from command output so readers can copy-paste commands directly without stripping prompts or stdout.
-- **Tables:** Introduce every table's purpose, use descriptive column headers, make rows understandable without relying on prior prose, and fill empty cells explicitly (`None` or `N/A`) so parsers and readers never misalign columns.
+- **Tables:** Introduce every table's purpose with a framing sentence or takeaway, use descriptive column headers, make rows understandable without relying on prior prose, and fill empty cells explicitly (`None` or `N/A`) so parsers and readers never misalign columns. Keep numeric and metric cells plain—avoid bolding every data cell or wrapping ordinary counts in backticks (reserve backticks for commands, flags, file paths, identifiers, and commit SHAs).
 - **Images, videos & diagrams:** Repeat every technical value, UI label, menu path, shortcut, limit, or instruction shown in a visual as literal text or a table. Supply meaningful alt text describing the information conveyed, not just *"screenshot"*.
-- **Mermaid diagrams:** Use diagrams when visualizing 3+ interacting components, pipeline DAGs, state transitions, or decision trees. Quote node labels containing parentheses or brackets (`id["Label (Detail)"]`) and keep labels short so rendered SVGs remain legible across narrow doc columns.
+- **Mermaid diagrams:** Use diagrams when visualizing 3+ interacting components, pipeline DAGs, state transitions, or decision trees. Quote node labels containing parentheses or brackets (`id["Label (Detail)"]`) and prefer vertical (`flowchart TD`) layouts with short wrapped labels (`<br/>`) over wide horizontal chains so rendered SVGs stay readable without shrinking inside ~600–750 px doc columns.
 
 ## 4. Dual-Audience Hygiene (Humans + Agents)
 

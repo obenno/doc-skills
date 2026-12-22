@@ -14,7 +14,7 @@ Select **all applicable values** across the four orthogonal facets, then compose
 - **Verify:** Match exact UI labels, menu paths, shortcuts, and dialog wording against the current build.
 
 ### `cli` (Command-Line & Terminal Tools)
-- **Must-have docs:** Command synopsis, subcommand/flag reference (long/short flags, types, defaults, env vars), config precedence, stdin/stdout/stderr piping behavior, exit codes, and shell completion setup.
+- **Must-have docs:** Command synopsis, subcommand/flag reference (long/short flags, types, defaults, env vars), decision guidance ("why" and when to use vs. avoid high-impact modes/flags), config precedence, stdin/stdout/stderr piping behavior, exit codes, shell completion setup, and troubleshooting for common exit codes and input/environment failures (dedicated page on 7+ page sites).
 - **Examples:** Provide copyable pipelines (e.g., with `jq`/redirects), separate commands from stdout, and show valid vs. invalid invocations.
 - **Verify:** Compare flags, aliases, and defaults against live `--help` output or argument parser code; execute smoke commands and check exit codes.
 
@@ -48,11 +48,11 @@ Select **all applicable values** across the four orthogonal facets, then compose
 - **Verify:** Confirm visual previews match current code, check sizing/SSR caveats, and verify alt text describes the visual data.
 
 ### `data-artifact` (Structured Files, Formats, Scientific/Analytical Outputs)
-- **Must-have docs:** Dedicated **Output Format & Field Reference** with complete realistic normal and edge-case examples, field-by-field definitions, coordinate conventions (e.g., 0-based half-open vs. 1-based inclusive), `null`/`NA`/empty-string semantics, and mapping or export helpers to standard community formats.
+- **Must-have docs:** Dedicated **Output Format & Field Reference** with complete realistic normal and edge-case examples, field-by-field definitions, coordinate conventions (e.g., 0-based half-open vs. 1-based inclusive), `null`/`NA`/empty-string semantics, in-band cell annotations or suffix/placeholder markers (e.g., trailing sigils or `.` placeholders verified against fixtures), and mapping or export helpers to standard community formats.
 - **Verify:** Diff example outputs and field names directly against serializer/test fixtures.
 
 ### `scientific-method` (Bioinformatics, Statistics, ML, Numerical Software)
-- **Must-have docs:** Scope & qualification boundaries (validated organisms/assays/regimes vs. out-of-scope; research-only/non-clinical disclaimer where applicable), algorithm/statistical assumptions, random-seed and version reproducibility, toy test dataset with expected QC/metrics, and **Citations / How to Cite** (DOI, BibTeX, pinned upstream tool/database versions).
+- **Must-have docs:** Scope & qualification boundaries (validated organisms/assays/regimes vs. out-of-scope; research-only/non-clinical disclaimer where applicable; plus downstream handoffs for out-of-scope steps such as visualization), algorithm/statistical assumptions, decision rationale for major algorithmic modes/flags (domain problem solved, precision/recall or speed/accuracy trade-offs, when to use vs. avoid, linked to upstream papers or source docstrings), random-seed and version reproducibility, toy test dataset with expected QC/metrics, troubleshooting common input/runtime failures, and **Citations / How to Cite** (DOI, BibTeX, pinned upstream tool/database versions).
 - **Verify:** Check disclaimers, coordinate/unit conventions, version pins, and toy-dataset expected outputs against test fixtures or published benchmarks.
 
 ---

@@ -18,7 +18,7 @@ Evaluate and tighten documentation pages without losing technical accuracy or ho
 These invariants override every stylistic or optimization suggestion:
 
 1. **Preserve every fact:** Keep all claims, numbers, defaults, limits, versions, plans, roles, warnings, and exceptions intact. Mark missing facts `[writer to confirm]` rather than inventing them.
-2. **Freeze literal content:** Keep code blocks, inline code, CLI flags, API symbols, config keys, file paths, URLs, UI labels, error strings, and frontmatter values verbatim. Only change link text when it fails to name its destination.
+2. **Freeze literal content:** Keep code blocks, technical inline code (CLI flags, API symbols, config keys, file paths, URLs, UI labels, error strings, commit SHAs), and frontmatter values verbatim. Only change link text when it fails to name its destination, or strip accidental backticks wrapped around ordinary prose counts (e.g., `` `202` blocks `` → `202 blocks`).
 3. **House style wins:** Check nearby pages, style guides, and glossaries first; follow house conventions whenever they allow a pattern this audit flags.
 4. **Respect requested scope:** Edit only the files or passages requested. In Audit mode, report findings without modifying files.
 

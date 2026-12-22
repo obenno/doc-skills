@@ -20,9 +20,9 @@ Specify whether you want a read-only report (**Audit mode**, the default) or tar
 
 | Lens | Reference File | Best Used For | Key Gate or Output |
 |---|---|---|---|
-| AI Chunking and SEO/AEO | [ai-seo-aeo.md](../skills/doc-audit/references/ai-seo-aeo.md) | Checking RAG retrieval, search intent, standalone EPPO passages, heading grammar, and answer quality | `A-1`–`A-10` pass/fail table + 10-test SEO/AEO gate |
-| Cold-Reader Prerequisite Gaps | [prereq-cold-audit.md](../skills/doc-audit/references/prereq-cold-audit.md) | Reviewing tutorials, quickstarts, setup guides, and how-to pages | End-state sentence + `Late`/`Missing` table (`Blocks` first) + `[writer to confirm]` |
-| Human Voice and De-AI Prose | [de-ai-prose.md](../skills/doc-audit/references/de-ai-prose.md) | Polishing AI-drafted docs, READMEs, and release notes | Ranked tells report or clean rewrite + 8-point fact-preservation self-check |
+| AI Chunking and SEO/AEO | [ai-seo-aeo.md](../skills/doc-audit/references/ai-seo-aeo.md) | Checking RAG retrieval, search intent, standalone EPPO passages, heading grammar, non-empty sections (no stacked headings or cold tables), decision rationale, and out-of-scope handoffs | `A-1`–`A-10` pass/fail table + 10-test SEO/AEO gate |
+| Cold-Reader Prerequisite Gaps | [prereq-cold-audit.md](../skills/doc-audit/references/prereq-cold-audit.md) | Reviewing tutorials, quickstarts, setup guides, and how-to pages (including input-data hygiene invariants) | End-state sentence + `Late`/`Missing` table (`Blocks` first) + `[writer to confirm]` |
+| Human Voice and De-AI Prose | [de-ai-prose.md](../skills/doc-audit/references/de-ai-prose.md) | Polishing AI-drafted docs, benchmarks/tables (removing numeric bold/backtick spam, methodology-first openings, stiff headings), READMEs, and release notes | Ranked tells report or clean rewrite + 8-point fact-preservation self-check |
 
 When you request a general audit without naming specific lenses, `doc-audit` runs **AI Chunking and SEO/AEO** plus **Human Voice** on all pages, and adds **Cold-Reader Prerequisite Gaps** on task pages.
 

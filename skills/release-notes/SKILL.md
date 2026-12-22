@@ -58,4 +58,4 @@ Return the ready-to-paste release notes (or apply them to the target changelog f
 
 - **Excluded as internal:** short list so the maintainer can verify nothing user-facing was dropped.
 - **Needs confirmation:** entries whose user impact or scope could not be verified from sources.
-- **Docs gaps:** new features missing docs pages, breaking changes missing a migration guide, and deployed-docs parity checks (flag if live docs URLs, version pins, or `/llms.txt` still reflect a prior release or the docs deploy workflow has not published the new tag).
+- **Docs gaps:** New features missing docs pages, breaking changes missing a migration guide, channel-truth mismatches (flagging install commands referencing unpublished registries or missing third-party/bundled-binary license notices compared to actual release workflow artifacts), and deployed-docs parity checks (flag if live docs URLs, version pins, or `/llms.txt` still reflect a prior release or the docs deploy workflow has not published the new tag).

@@ -25,7 +25,7 @@ Every flagged gap must trace to explicit evidence on the page: a command a step 
    - **Permissions, OS & plan:** Role, admin right, OS permissions (macOS Gatekeeper/disk access, Windows SmartScreen), paid tier, or feature flag (only when evidenced on the page).
    - **Installed tools & runtimes:** CLI, language runtime, package manager, SDK, container runtime (`Docker`/`Singularity`/`Conda`), and minimum version when relevant.
    - **Environment, hosting & compute:** Environment variables, working directory, config files, running local services, bundler/WASM/SSR setup (MIME/COOP-COEP/`"use client"`), DOM container sizing, or RAM/disk/GPU/HPC queue requirements.
-   - **Existing resources & reference data:** Project, repository, database, app workspace state, sample input files, reference genomes/databases & pinned versions, samplesheets, or pre-indexed/sorted/compressed inputs (e.g., `.bai`, `.tbi`, bgzipped files).
+   - **Existing resources & reference data:** Project, repository, database, app workspace state, sample input files, reference genomes/databases & pinned versions, samplesheets, pre-indexed/sorted/compressed inputs (e.g., `.bai`, `.tbi`, bgzipped files), or input-data hygiene invariants (deduplicated/primary records, matching IDs across paired files, header/suffix conventions).
    - **Prior steps:** Setup done on another page or values produced by an earlier step.
 3. **Classify every assumption:**
    - **Stated:** Explicitly listed before the step that needs it (including in an opening sentence like *"connect your existing GitHub repository"*).
