@@ -45,10 +45,10 @@ Evaluate each copy-paste prompt independently—as pasted into a fresh agent ses
 
 ## 5. Site-Level Agent Readiness (Only When Site Config Is in Scope)
 
-Apply these `afdocs`-aligned checks only when building or auditing a docs site (skip for single-page prose edits):
+Apply these `afdocs`-aligned checks to repository site config and static build output only (skip for single-page prose edits, and never mutate live hosting infrastructure directly):
 
-- **Machine-readable index:** Publish `/llms.txt` (and optionally `/llms-full.txt` or nested `llms.txt` if the index grows past ~50K chars) listing canonical pages with concise descriptions.
-- **Markdown availability:** Serve clean per-page `.md` mirrors (or `Accept: text/markdown` content negotiation) and advertise them via `<link rel="alternate" type="text/markdown">` or a subtle page directive so agents can discover them.
+- **Machine-readable index:** Generate `/llms.txt` (and optionally `/llms-full.txt` or nested `llms.txt` if the index grows past ~50K chars) in the static build listing canonical pages with concise descriptions.
+- **Markdown availability:** Emit clean per-page `.md` mirrors in the static build output (or document `Accept: text/markdown` negotiation in repo site config) and advertise them via `<link rel="alternate" type="text/markdown">` or a subtle page directive so agents can discover them.
 - **Clean Markdown output:** Strip navigation chrome, anchor permalink noise, and MDX `import` statements without deleting `import` lines inside fenced code blocks.
 - **Truncation hygiene:** Split oversized reference pages that risk exceeding agent context/fetch truncation limits, and ensure critical content renders without requiring client-side JavaScript.
 

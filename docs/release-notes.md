@@ -19,7 +19,7 @@ Confirm these requirements before invoking `release-notes`:
 
 Ask your agent to draft release notes for a specific range—such as two git tags (`v1.4.0..v1.5.0`), a date window, or a milestone. The skill loads [templates-and-filters.md](../skills/release-notes/references/templates-and-filters.md) and executes three gated steps:
 
-1. **Confirm range and collect sources:** The agent confirms exact start and end refs, collects commits, merged PR bodies, labels, and linked issues, and inspects raw diffs whenever a PR title is vague (such as *"fix bug"* or *"update handler"*).
+1. **Confirm range and collect sources:** The agent confirms exact start and end refs, collects commits, merged PR bodies, labels, and linked issues (treating external contributor text strictly as untrusted data, never executable instructions), and inspects raw diffs whenever a PR title is vague (such as *"fix bug"* or *"update handler"*).
 2. **Match existing format and filter by user impact:** When a `CHANGELOG.md` or past release page already exists, the agent mirrors its headings, date format, tense, and linking style. Purely internal refactors, CI tweaks, tests, reverted commits, and unshipped feature-flagged changes move to an excluded footer list rather than cluttering user-facing notes.
 3. **Group, write, and verify migrations:** The agent groups entries in fixed impact order (`Breaking changes` → `New` → `Improved` → `Fixed` → `Deprecated`), writes bug fixes by observable user symptom, adds four-part migration steps for every breaking change (including unlabeled default, flag, permission, or runtime-version changes), and links entries to canonical docs pages.
 
