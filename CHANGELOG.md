@@ -2,6 +2,16 @@
 
 All user-facing changes to `obenno/doc-skills` are documented in this file.
 
+## v0.1.2 — 2026-12-22
+
+### Improved
+
+- **Mandatory audit gate & audit summary (`doc-writing`):** Step 5 now requires loading and executing the applicable `doc-audit/references/*.md` lens files (dispatching Cold-Reader Prerequisite Gaps in an isolated read-only subagent on task pages when supported) and reporting executed lenses in the final deliverable. See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+- **Re-implementation, port & wrapper playbook (`doc-writing`):** Upgraded `ia-and-types.md` and Step 1 to require direct reimplementation framing, upfront landing/overview upstream attribution, upstream user-doc gap audits, explicit downstream handoffs for out-of-scope features, and surfaced end-to-end parity evidence. See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+- **Algorithmic rationale, troubleshooting & in-band markers (`doc-writing`):** Extended `cli`, `scientific-method`, and `data-artifact` profiles to cover decision rationale (*why* and when to use vs. avoid high-impact modes/flags), dedicated Troubleshooting guidance on 7+ page sites, and fixture-verified in-band output markers. See [4-Facet software documentation model](https://obenno.github.io/doc-skills/concepts/facet-profiles/).
+- **Publishing-channel truth & rendered visual checks (`doc-writing`, `release-notes`):** Added cross-repo install-channel audits forbidding unpublished registry commands across `README`, docs, legal notices, and error hints, plus vertical Mermaid layout defaults and real-browser visual checks for diagrams and wide tables. See [Generate release notes with release-notes](https://obenno.github.io/doc-skills/skills/release-notes/).
+- **Benchmark/table AI tells & structural audit checks (`doc-audit`):** Added `de-ai-prose.md` rules for numeric bold/backtick spam in tables, methodology-first openings, cold tables, and stiff noun-stack headings (clarifying that stripping accidental backticks on plain prose counts is permitted), tightened `A-4` against stacked headings/cold tables, added what-without-why and out-of-scope handoff checks, and added input-data hygiene invariants to `prereq-cold-audit.md`. See [Audit docs with doc-audit](https://obenno.github.io/doc-skills/skills/doc-audit/).
+
 ## v0.1.1 — 2026-12-21
 
 ### Improved
