@@ -48,7 +48,7 @@ When creating pages, reorganizing navigation, deprecating content, or deciding w
 
 ### 3. Draft Grounded Content
 
-Read [references/authoring-standards.md](references/authoring-standards.md) before writing prose.
+Read [references/authoring-standards.md](references/authoring-standards.md) before writing prose. When authoring or updating copy-paste agent install/usage prompts, also read [references/agent-prompts.md](references/agent-prompts.md).
 
 - Open each page and major section with the answer, outcome, or scope in plain sentences so the page stands on its own (Every Page is Page One).
 - State conditions before instructions, attach scope/limits/warnings directly to the claim or step they govern, and put technical values in literal text or tables alongside any visuals.
@@ -62,7 +62,7 @@ Read [references/verification.md](references/verification.md) to validate techni
 
 - Check every API signature, CLI flag, config key, default value, UI label, schema field, and error message against the codebase or build.
 - Run or statically verify new and modified code samples, CLI commands, and test profiles where the environment allows; confirm realistic inputs, outputs, and teardown/error paths.
-- Check relative links, anchors, navigation registration, terminology consistency, publishing-channel truth across all repo install hints, standalone behavior of any copy-paste agent prompts (verified channels/doc anchor, autonomous pre-flight/install/verify flow, narrow escalation & stop rules, linked doc version), and—when site-level work is requested—agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors) plus real-browser visual checks for rendered diagrams and wide tables.
+- Check relative links, anchors, navigation registration, terminology consistency, publishing-channel truth across all repo install hints, standalone behavior and isolated-subagent verification of any copy-paste agent prompts (see [references/agent-prompts.md](references/agent-prompts.md)), and—when site-level work is requested—agent-readiness endpoints (`/llms.txt`, raw `.md` mirrors) plus real-browser visual checks for rendered diagrams and wide tables.
 
 **Done when:** Every verifiable command, example, symbol, and local link passes; anything that cannot be executed in the current environment is reported explicitly.
 

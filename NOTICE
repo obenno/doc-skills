@@ -21,7 +21,8 @@ open-source projects and public technical documentation standards:
    - Source: https://github.com/agent-ecosystem/afdocs and https://agentdocsspec.com/spec/web/
    - License: MIT License (Dachary Carey / agent-ecosystem contributors)
    - Informed concepts: Site-level agent readiness checks (`/llms.txt`, `.md` URL mirrors,
-     discovery directives, and single-fetch truncation hygiene) in `skills/doc-writing/references/verification.md`.
+     discovery directives, and single-fetch truncation hygiene) in `skills/doc-writing/references/verification.md`
+     and copy-paste agent prompt verification in `skills/doc-writing/references/agent-prompts.md`.
 
 4. Public Technical Documentation & Information Architecture Frameworks
    - Diátaxis (Daniele Procida): https://diataxis.fr/
