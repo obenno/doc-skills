@@ -2,6 +2,17 @@
 
 All user-facing changes to `obenno/doc-skills` are documented in this file.
 
+## v0.1.4 — 2026-12-23
+
+### New
+
+- **Dedicated copy-paste agent prompt & isolated-testing reference (`doc-writing`):** Consolidated agent-prompt authoring and verification rules into a disclosed reference (`skills/doc-writing/references/agent-prompts.md`) loaded in Steps 3 and 4, adding tiered behavioral smoke checks (1-line offline checks with mandatory cleanup instead of bloated inline MWEs) and a clean isolated-subagent TDD eval-and-iterate loop (disposable `/tmp` workspace, isolated `HOME`/`PATH`, observable-state rubric, root-cause triage, 2–3 round cap). See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+
+### Improved
+
+- **Behavioral skill verification in site agent prompts (`website`):** Upgraded all three copy-paste prompts on [Using doc-skills with AI agents](https://obenno.github.io/doc-skills/agents/) to verify `SKILL.md` YAML frontmatter (`name`/`description`) and the `references/` directory after installation, validated end-to-end across three fresh isolated subagent sandboxes (`flash` + `inherit`).
+- **Presence-only & inline-MWE prompt audit check (`doc-audit`):** Tightened Test 4 (`Standalone passage`) in `skills/doc-audit/references/ai-seo-aeo.md` to flag bloated multi-line inline MWEs and presence-only install checks that lack a behavioral smoke check and cleanup rule. See [Audit docs with doc-audit](https://obenno.github.io/doc-skills/skills/doc-audit/).
+
 ## v0.1.3 — 2026-12-22
 
 ### Improved
