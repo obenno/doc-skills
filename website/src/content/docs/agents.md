@@ -28,7 +28,7 @@ Use this prompt when creating new pages, restructuring navigation, or syncing do
 Author or update documentation in this repository using obenno/doc-skills (`doc-writing`).
 Reference: https://obenno.github.io/doc-skills/skills/doc-writing.md (fallback: installed `SKILL.md` or local `skills/doc-writing/SKILL.md`).
 
-Check `.agents/skills/doc-writing/SKILL.md`, `~/.agents/skills/doc-writing/SKILL.md`, or local `skills/doc-writing/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills -y` and verify the installed `SKILL.md` exists (if installation fails twice, stop with exact stderr).
+Check `.agents/skills/doc-writing/SKILL.md`, `~/.agents/skills/doc-writing/SKILL.md`, or local `skills/doc-writing/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills -y` and verify the installed `SKILL.md` (with valid `name`/`description` frontmatter) and `references/` directory exist (if installation fails twice, stop with exact stderr).
 
 Inspect the repo's docs tree, manifests, and recent changes first. If target files or scope are clear, run the 5-step `doc-writing` workflow end-to-end (ground in source truth & 4-facet profile, plan IA, draft grounded prose, verify commands/links/builds, and run `doc-audit` or its fallback checklist); otherwise ask once for the target scope. Mark missing facts `[writer to confirm]`, and pause before editing non-doc source files or deleting pages.
 
@@ -43,7 +43,7 @@ Use this prompt to review existing docs without edits (Audit mode) or apply veri
 Audit or polish documentation in this repository using obenno/doc-skills (`doc-audit`).
 Reference: https://obenno.github.io/doc-skills/skills/doc-audit.md (fallback: installed `SKILL.md` or local `skills/doc-audit/SKILL.md`).
 
-Check `.agents/skills/doc-audit/SKILL.md`, `~/.agents/skills/doc-audit/SKILL.md`, or local `skills/doc-audit/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills --skill doc-audit -y` and verify `SKILL.md` exists (if installation fails twice, stop with exact stderr).
+Check `.agents/skills/doc-audit/SKILL.md`, `~/.agents/skills/doc-audit/SKILL.md`, or local `skills/doc-audit/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills --skill doc-audit -y` and verify `SKILL.md` (with valid `name`/`description` frontmatter) and `references/` exist (if installation fails twice, stop with exact stderr).
 
 Inspect the target docs first; if I have not named target files, ask once before proceeding. Default to read-only Audit mode unless I explicitly request Fix mode, and load only the requested lenses (AI Chunking & SEO/AEO, Cold-Reader Prerequisites, Human Voice). Preserve all facts, code blocks, flags, paths, URLs, and UI labels verbatim.
 
@@ -58,7 +58,7 @@ Use this prompt to compile user-facing release notes or update `CHANGELOG.md` fr
 Draft release notes or update `CHANGELOG.md` for this repository using obenno/doc-skills (`release-notes`).
 Reference: https://obenno.github.io/doc-skills/skills/release-notes.md (fallback: installed `SKILL.md` or local `skills/release-notes/SKILL.md`).
 
-Check `.agents/skills/release-notes/SKILL.md`, `~/.agents/skills/release-notes/SKILL.md`, or local `skills/release-notes/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills --skill release-notes -y` and verify `SKILL.md` exists (if installation fails twice, stop with exact stderr).
+Check `.agents/skills/release-notes/SKILL.md`, `~/.agents/skills/release-notes/SKILL.md`, or local `skills/release-notes/SKILL.md`. If missing, install autonomously with `npx skills add obenno/doc-skills --skill release-notes -y` and verify `SKILL.md` (with valid `name`/`description` frontmatter) and `references/` exist (if installation fails twice, stop with exact stderr).
 
 Inspect `git tag`, recent commits, and existing `CHANGELOG.md` conventions first. If the commit/tag range is obvious (e.g., latest tag to `HEAD`), draft user-facing notes directly—inspecting underlying diffs for vague commits, adding 4-part breaking-change migrations where needed, and appending the triage footer; otherwise ask once for the range/version. Return a draft by default and pause before editing `CHANGELOG.md` unless I explicitly requested a file update.
 

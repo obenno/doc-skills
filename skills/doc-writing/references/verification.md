@@ -35,13 +35,7 @@ Verify every new or modified code sample and shell command:
 
 ## 4. Copy-Paste Agent Prompt Verification (When Agent Prompts Are Present)
 
-Evaluate each copy-paste prompt independently—as pasted into a fresh agent session without page headings or prior conversation—before publishing:
-
-- **Opening verb, source anchor & channel truth:** Confirm the first sentence states the intended user goal matching the copy-block label, embeds the canonical doc URL (with an offline/local fallback), and names only publishing channels, package/binary names, entry points, and non-interactive commands verified against the repo (collapsing single-channel tools without fake branching).
-- **Autonomous flow & read-only pre-flight:** Confirm end-user prompts inspect `PATH`/OS and install/verify autonomously via user-space channels (asking once in plain language only for missing inputs while preserving unknown optional metadata), and developer prompts inspect manifests/lockfiles/configs before asking and install/wire using the repo's package manager without redundant install-permission prompts.
-- **Narrow escalation, verification & circuit-breaker:** Confirm the prompt restricts pauses to missing inputs, genuine ambiguity, high-risk/out-of-scope mutations (`sudo`, destructive overwrites, scaffolding unrequested apps, hardcoded secrets, silent mocking, or `--force`/`--legacy-peer-deps`), specifies an exact verification command (`--version`/smoke test or build/typecheck/tests), stops after 2 identical failures with exact `stderr`, and states the final handoff summary.
-- **Linked documentation version & preview drift:** Check every doc URL embedded in copied prompts. When verifying unpublished or preview docs that reference absolute production URLs, record which live vs. local doc version a receiving agent will fetch and flag mismatches before relying on version-specific guidance.
-- **Fresh-session smoke checks (when live agent testing is feasible):** Test copied prompts in a disposable workspace with synthetic inputs—covering tool available vs. missing (autonomous install), unknown metadata, no inputs vs. supplied inputs, existing repo vs. ambiguous target feature, repeated-failure stop behavior, and preview-vs-published links—and confirm actions, file changes, and final outputs match the labeled goal.
+Load [agent-prompts.md](agent-prompts.md) (Sections 2–4) to run the static standalone prompt checks, confirm tiered behavioral smoke-check coverage (without bloated multi-line inline MWEs), check embedded doc URLs for preview-vs-production version drift, and—when live agent testing is feasible—execute the clean isolated subagent eval-and-iterate loop (disposable `/tmp` workspace, isolated `HOME`/`PATH`, observable-state rubric, root-cause triage, 2–3 round cap).
 
 ## 5. Site-Level Agent Readiness (Only When Site Config Is in Scope)
 

@@ -57,7 +57,7 @@ Each directory below has a single responsibility so contributors and agents can 
 
 | Path | Contents |
 |---|---|
-| `skills/doc-writing/` | Main lifecycle `SKILL.md` plus `facet-profiles.md`, `ia-and-types.md`, `authoring-standards.md`, and `verification.md` |
+| `skills/doc-writing/` | Main lifecycle `SKILL.md` plus `facet-profiles.md`, `ia-and-types.md`, `authoring-standards.md`, `agent-prompts.md`, and `verification.md` |
 | `skills/doc-audit/` | Standalone audit `SKILL.md`, `ai-seo-aeo.md`, `prereq-cold-audit.md`, and `de-ai-prose.md` |
 | `skills/release-notes/` | Standalone changelog `SKILL.md` and `templates-and-filters.md` |
 | `docs/` | Dedicated guides for [doc-writing](./docs/doc-writing.md), [doc-audit](./docs/doc-audit.md), and [release-notes](./docs/release-notes.md) |
