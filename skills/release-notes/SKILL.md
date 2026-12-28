@@ -1,10 +1,9 @@
 ---
 name: release-notes
 description: >-
-  Draft user-facing release notes and changelog entries from git commits,
-  merged pull requests, diffs, issues, or internal release notes. Use when
-  summarizing what shipped between two tags, versions, milestones, or dates;
-  updating CHANGELOG.md; or calling out breaking changes and migration steps.
+  Draft user-facing release notes and CHANGELOG.md entries from git history,
+  merged PRs, issues, or diffs. Use when summarizing changes between tags,
+  versions, milestones, or dates, or writing breaking-change migrations.
 ---
 
 # Release Notes & Changelog Writer
@@ -48,7 +47,7 @@ Read [references/templates-and-filters.md](references/templates-and-filters.md) 
 - **Lead with outcome:** Open with what users can now do or what changed for them, in 1–2 crisp sentences per entry.
 - **Describe fixes by symptom:** State what failed from the user's perspective (*"Fixed search returning empty results for accented queries"*), leaving out internal class names, branch names, and ticket IDs unless the existing changelog includes them.
 - **Attach scope & metrics:** Include plan tier, platform, or version bounds and measured numbers only when backed by sources.
-- **Make breaking changes self-contained:** Include (1) what changed and who is affected, (2) one-sentence reason if sourced, (3) concrete migration steps or before/after snippet, and (4) effective version/date. Treat removed flags, renamed fields, changed defaults, new required permissions, and dropped platform support as breaking even without a `breaking` label.
+- **Make breaking changes self-contained:** Include (1) what changed and who is affected, (2) one-sentence reason if sourced, (3) concrete migration steps or before/after snippet, and (4) effective version/date. Treat removed flags, renamed fields, changed defaults, new required permissions, and dropped platform support as breaking even without a `breaking` label. When a breaking change (such as a package split or rename) ships intentionally on a non-major bump, lead with an exact old→new package/import mapping table **and** the exact prior-version pinning command (`@X.Y.Z`) for consumers staying on the prior contract.
 - **Link to canonical docs:** Link `Breaking`, `New`, and `Improved` entries to their docs page using descriptive link text. Flag undocumented features as docs gaps rather than linking to internal PRs (unless house format links PRs).
 
 **Done when:** Tense is consistent across the release, every breaking change has migration steps (or a flagged migration-guide gap), and hype/filler intros are absent.
@@ -59,4 +58,4 @@ Return the ready-to-paste release notes (or apply them to the target changelog f
 
 - **Excluded as internal:** short list so the maintainer can verify nothing user-facing was dropped.
 - **Needs confirmation:** entries whose user impact or scope could not be verified from sources.
-- **Docs gaps:** New features missing docs pages, breaking changes missing a migration guide, channel-truth mismatches (flagging install commands referencing unpublished registries or missing third-party/bundled-binary license notices compared to actual release workflow artifacts), and deployed-docs parity checks (flag if live docs URLs, version pins, or `/llms.txt` still reflect a prior release or the docs deploy workflow has not published the new tag).
+- **Docs gaps:** New features missing docs pages, breaking changes missing a migration guide, stale references remaining after removed flags, channel-truth mismatches (flagging install commands referencing unpublished registries or missing third-party/bundled-binary license notices compared to actual release workflow artifacts), homepage URL mismatches across GitHub/manifests, and deployed-docs parity checks (flag if live docs URLs, version pins, or `/llms.txt` still reflect a prior release or the docs deploy workflow has not published the new tag).

@@ -22,8 +22,8 @@ Every flagged gap must trace to explicit evidence on the page: a command a step 
 2. **Inventory assumed state per step:** Walk through every step in order and list everything that must already be true for that step to succeed across these facet-aware categories:
    - **Accounts & access:** Sign-up, workspace/organization, invite, active login.
    - **Credentials:** API keys, tokens, SSH keys, passwords, and where to obtain them.
-   - **Permissions, OS & plan:** Role, admin right, OS permissions (macOS Gatekeeper/disk access, Windows SmartScreen), paid tier, or feature flag (only when evidenced on the page).
-   - **Installed tools & runtimes:** CLI, language runtime, package manager, SDK, container runtime (`Docker`/`Singularity`/`Conda`), and minimum version when relevant.
+   - **Permissions, OS, ABI & plan:** Role, admin right, writable install directory (`~/.local/bin`, global package dir), OS/ABI compatibility floor (e.g., `glibc >= 2.27`, supported CPU architecture), OS permissions or unsigned-binary notices (macOS Gatekeeper/notarization, Windows SmartScreen), checksum tools, paid tier, or feature flag (only when evidenced on the page).
+   - **Installed tools & runtimes:** CLI, language runtime, package manager (including bootstrap steps like `install.packages("pak")` or `optionalDependencies` support), SDK, container runtime (`Docker`/`Singularity`/`Conda`), and minimum version when relevant.
    - **Environment, hosting & compute:** Environment variables, working directory, config files, running local services, bundler/WASM/SSR setup (MIME/COOP-COEP/`"use client"`), DOM container sizing, or RAM/disk/GPU/HPC queue requirements.
    - **Existing resources & reference data:** Project, repository, database, app workspace state, sample input files, reference genomes/databases & pinned versions, samplesheets, pre-indexed/sorted/compressed inputs (e.g., `.bai`, `.tbi`, bgzipped files), or input-data hygiene invariants (deduplicated/primary records, matching IDs across paired files, header/suffix conventions).
    - **Prior steps:** Setup done on another page or values produced by an earlier step.

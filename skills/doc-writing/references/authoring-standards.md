@@ -9,6 +9,7 @@ Use this reference in Step 3 of `doc-writing` to draft clear, accurate, chunk-sa
 - **Active voice, second person, imperative steps:** Write *"Run `cli init` to create a config file"* and *"Select **Save**"* rather than passive narration.
 - **Plain, specific vocabulary:** Use concrete verbs (*use*, *lets you*, *reduces build time by 40%*) over vague adjectives (*robust*, *seamless*, *powerful*, *streamline*, *leverage*).
 - **Confidence matched to evidence:** State verified behavior directly. When behavior is conditional, state the exact condition (*"Requests fail with `401` after the token expires"*) instead of hedging (*"may potentially fail"*).
+- **Release-day framing:** Write every reader-facing surface (HTML, `.md` mirrors, `/llms.txt`, site config, prompts, search metadata) in present-tense copy for the target release. Keep staging gates and split-timeline notes (*"Preview X.Y.Z"*, *"awaiting publication"*) in maintainer runbooks, and move prior-version outputs or qualification evidence into changelogs.
 - **Natural sentence rhythm:** Pair short sentences for actions and facts with medium sentences for relationships and conditions. Keep prose connected in paragraphs; reserve bullet lists for parallel items, options, and ordered steps.
 
 ## 2. Headings, Passage Clarity & ARID Balance
@@ -25,7 +26,9 @@ AI assistants and skimming readers both consume individual sections out of order
 
 ## 3. Code Examples, Tables & Visuals
 
-- **Code blocks:** Always tag the fence language (`bash`, `ts`, `python`, `json`, `yaml`). Use realistic, copyable examples that include imports, error handling, or teardown when real usage requires them. Label placeholders clearly (`<API_KEY>`) and explain expected outputs and constraints nearby.
+- **Standalone, copyable code blocks:** Tag every fence language (`bash`, `ts`, `python`, `json`, `yaml`). Make examples self-contained and runnable: include bootstrap lines inside install blocks (`mkdir -p ~/.local/bin`, `install.packages("pak")`), complete inputs with defined variables (omit `...` ellipses that parsers ingest literally), imports, error handling, payload unwrapping on result wrappers (`res.value.svg`), override values distinct from fixture defaults so changes are observable, and teardown hooks. Pin library examples to published versions or release tags (avoid sibling checkout paths like `../repo`), label placeholders clearly (`<API_KEY>`), and state expected outputs nearby.
+- **Direct CLI & console workflows:** Configure `PATH` or global install once on the Installation page, then invoke bare executable names (`tool ...`) everywhere else (replacing `./tool`, `.\tool.exe`, or `node_modules/.bin/tool`). Inline short CLI and interactive console snippets directly instead of downloadable wrapper scripts (`plot.sh`, `standalone.R`, `app.R`).
+- **Flag docs-exposed UX smells:** When a happy-path Quickstart forces redundant CLI plumbing, fragile symlinks, or site-only CSS hacks to hide noisy widget chrome, escalate it as a product/UX improvement instead of normalizing clumsy workarounds in prose.
 - **Commands & outputs:** Separate commands from command output so readers can copy-paste commands directly without stripping prompts or stdout.
 - **Tables:** Introduce every table's purpose with a framing sentence or takeaway, use descriptive column headers, make rows understandable without relying on prior prose, and fill empty cells explicitly (`None` or `N/A`) so parsers and readers never misalign columns. Keep numeric and metric cells plain—avoid bolding every data cell or wrapping ordinary counts in backticks (reserve backticks for commands, flags, file paths, identifiers, and commit SHAs).
 - **Images, videos & diagrams:** Repeat every technical value, UI label, menu path, shortcut, limit, or instruction shown in a visual as literal text or a table. Supply meaningful alt text describing the information conveyed, not just *"screenshot"*.
@@ -33,8 +36,8 @@ AI assistants and skimming readers both consume individual sections out of order
 
 ## 4. Dual-Audience Hygiene (Humans + Agents)
 
-- Keep user-facing guides free of internal implementation jargon (private helper names, internal ticket IDs, unreleased codenames). Place contributor internals in dedicated architecture or contributing docs.
-- Mark unverified values explicitly as `[writer to confirm]` so reviewers catch gaps before publication.
+- **Separate consumer and maintainer docs:** Describe user-visible guarantees in user guides, keeping internal helpers, ticket IDs, opaque per-result QA schemas, and internal approval policies in maintainer docs. Keep `AGENTS.md` strictly for repository contributors (it is excluded from published packages); place end-user usage scenarios in `README`, the docs site, `/agents/`, and `/llms.txt`. After package splits or renames, update secondary repo docs (`PRODUCT.md`, `docs/README.md`, per-package `README.md`s) with exact package names instead of ambiguous *"the npm package"* phrasing.
+- **Keep audited legal clauses unwrapped & mark gaps:** Keep mandatory legal, license, and research-use clauses on single lines without `>` blockquote hard-wraps (so automated text checks pass). Mark unresolved facts `[writer to confirm]`.
 
 ### Copy-Paste Agent Prompts
 

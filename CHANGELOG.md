@@ -2,6 +2,16 @@
 
 All user-facing changes to `obenno/doc-skills` are documented in this file.
 
+## v0.1.5 — 2026-12-28
+
+### Improved
+
+- **Docs-site authoring & multi-target setup standards (`doc-writing`):** Added release-day framing (keeping staging/split-timeline copy out of published docs and site config), self-bootstrapping copy-paste installs, bare `PATH` and inline console workflows (replacing downloadable wrapper scripts, `...` placeholders, and sibling checkout paths), scenario-chooser install tables, pre-download OS/ABI compatibility blocks, sidebar-to-`H1` alignment, type-homogeneous reference tables, 4-layer upstream attribution, benign-scope scientific framing, and `AGENTS.md` vs. consumer-docs separation. See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/) and [4-Facet software documentation model](https://obenno.github.io/doc-skills/concepts/facet-profiles/).
+- **Live execution, real-browser, & built-mirror verification (`doc-writing`):** Added a pre-release read-only cold-start user subagent gate executing every copy-paste snippet across built pages, live-captured error/output checks, boundary-aware exact version-pin checks, pinned `blob/vX.Y.Z/` link checks, real-browser checks (empty `<svg>` icons, syntax highlighting, favicon/branding, unclipped stacked widgets, polyglot multi-site co-deploy), learning-graph `/llms.txt` ordering, and direct built `.md` mirror fidelity audits (`404` suppression, GFM table escaping, `#fragment` integrity, dual base paths). See [Run the doc-writing workflow](https://obenno.github.io/doc-skills/skills/doc-writing/).
+- **Agent-prompt & multi-lens audit hardening (`doc-writing`, `doc-audit`):** Required absolute `https://` doc URLs, inline package names, and provenance + multi-runtime verification in copy-paste prompts; tightened `doc-audit` checks for `H1`-sidebar alignment, leaked preview copy, floating branch links, stale single-mode claims after incremental edits, and OS/ABI/bootstrap prerequisites. See [Audit docs with doc-audit](https://obenno.github.io/doc-skills/skills/doc-audit/).
+- **Non-major breaking-change migration notes (`release-notes`):** Added guidance to include exact old→new package mappings and prior-version pinning commands (`@X.Y.Z`) when breaking changes ship on non-major bumps, plus stale-flag and homepage-URL checks in `Docs gaps`. See [Generate release notes with release-notes](https://obenno.github.io/doc-skills/skills/release-notes/).
+- **Leaner skill statements & frontmatter triggers (`doc-writing`, `doc-audit`, `release-notes`):** Trimmed always-loaded `SKILL.md` descriptions by ~30–39% (one trigger per distinct branch), deduplicated authoring and prompt rules to single sources of truth, broke up sprawling bullets, and shifted rules to positive target phrasing.
+
 ## v0.1.4 — 2026-12-23
 
 ### New

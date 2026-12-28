@@ -27,9 +27,9 @@ In Step 1 of `doc-writing`, the agent selects all matching values across four in
 
 | Facet | Controlled Values (Multi-Select) | Documentation Rules Triggered |
 |---|---|---|
-| Interaction Surface | `gui`, `cli`, `code-api`, `network-api`, `config-schema`, `workflow-pipeline` | Required sections, mode/flag decision rationale, copyable examples, troubleshooting, DAG/samplesheet specs, and source-truth verification targets |
-| Output and Rigor | `visual-output`, `data-artifact`, `scientific-method` | Visual-first preview galleries (plus optional browser playgrounds), output field & in-band marker schemas, coordinate/null conventions, scope disclaimers, out-of-scope handoffs, algorithmic rationale, toy test datasets, and citations |
-| Delivery and Runtime | `os-installed`, `multi-target`, `container-hpc`, `hosted-service` | OS install/permission matrices, upfront entry-point selection tables, WASM/Worker/SSR/MIME notes, or Conda/Docker/Singularity/HPC profiles |
+| Interaction Surface | `gui`, `cli`, `code-api`, `network-api`, `config-schema`, `workflow-pipeline` | Required sections, self-bootstrapping prebuilt-first installs, bare `PATH` & inline snippets, type-homogeneous references, standalone library examples, mode/flag decision rationale, troubleshooting, DAG/samplesheet specs, and live source-truth verification |
+| Output and Rigor | `visual-output`, `data-artifact`, `scientific-method` | Real-component visual galleries (collapsed reproduce snippets, adaptive threshold caveats, `sr-only` debug suppression & reset checks), output field & in-band marker schemas, coordinate/null conventions, benign-scope & release-level disclaimers, separate software vs. dataset notices, algorithmic rationale, committed reproducibility, and citations |
+| Delivery and Runtime | `os-installed`, `multi-target`, `container-hpc`, `hosted-service` | Pre-download OS/ABI compatibility & permission blocks, scenario-chooser install tables & entry-point selectors, WASM/Worker/SSR/MIME notes, or Conda/Docker/Singularity/HPC profiles |
 | Audience | `end-user`, `developer`, `operator` | Plain domain vs. code-first tone, assumed knowledge boundaries, and upfront multi-audience track routing |
 
 ## Multi-audience routing
