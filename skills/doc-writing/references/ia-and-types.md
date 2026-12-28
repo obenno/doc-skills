@@ -43,20 +43,21 @@ Follow the repository's existing docs layout whenever one exists. When organizin
 
 - **Cap depth at 3 levels:** Level 1 (pillar or domain) → Level 2 (feature or task group) → Level 3 (page). Represent Level 4+ inside the page via `H2`/`H3` table-of-contents anchors.
 - **One index/hub per folder:** Give each top-level directory an `index.md` (or `README.md`) summarizing its contents and routing readers to the right child page.
+- **Plain top-level nav labels & H1 alignment:** Use conventional, scannable nouns for top-level sidebar and hub labels (*"Overview"*, *"Input Files"*, *"Installation"*, *"Reference"*), reserving bare imperative verbs for procedural headings and how-to titles. Audit every page's `H1` against its sidebar label so titles reflect user workflows rather than legacy QA or milestone test names; keep specialized demos in **Guides** (not Quick Starts) and give cross-cutting tasks (such as styling/theming) a dedicated How-To guide.
 - **Strict heading hierarchy:** One `H1` (page title), `H2` for major sections, `H3` for subsections. Never skip heading levels for visual styling.
 
 ## 4. Front-Load Decision-Critical Information
 
 Order overview pages, Hub pages, and `README.md` by user decision value:
 
-1. **What it is, who it is for, and boundaries** (qualification, compatibility, or safety disclaimers).
+1. **What it is, what it does not do, and boundaries** (explicit non-goals, qualification, compatibility, or safety disclaimers—never conflating downstream visualization with upstream computation, or test-suite coverage with per-result scientific or clinical correctness).
 2. **Audience / entry-point routing** — when serving multiple audiences or exposing multiple adapters/targets, provide an upfront comparison table explaining *what* each is, *why* the split exists, and *when to choose* it. When offering copy-paste AI agent prompts on a `README`, Hub, or agent guide, place separate clearly labeled entries for **Use with an AI agent** (first when end users are served), **Developer integration**, and **Deploy / administer** (when applicable) so readers choose their intended deliverable before copying.
 3. **Supported targets & distribution channels** (OS, runtimes, package registries, containers).
 4. **High-level architecture** — show user-facing data flow and boundaries; keep internal file paths and private helper symbols in a dedicated contributor doc.
 
 - **Re-implementations, ports & wrappers:** When the software re-implements, ports, or wraps an existing tool or published method:
   - State the relationship directly (*"A [language] reimplementation/port/wrapper of [upstream]"*) in the `README`, landing/overview opening, and site/`/llms.txt` description rather than hedging.
-  - Place a brief upfront upstream attribution block (upstream link, license/citation pointer, and non-affiliation statement if unofficial) on the landing or overview page—not only in `NOTICE`/licensing.
+  - Distribute upstream credit cleanly across four layers rather than burying it in legal files or cramming it into one page: (1) **Homepage** 1-line upstream acknowledgment + headline parity/metric, (2) **Overview** primary acknowledgment with original authors, paper citation, upstream link, and non-affiliation note if unofficial, (3) **Benchmarks / Comparison** methodology, datasets, and scope limits, and (4) **`NOTICE` / Licensing** formal copyright and license terms.
   - Inspect the upstream tool's primary tutorial/wiki/README alongside your codebase to cover expected surrounding workflows (input preparation, common parameter recipes, migration differences, troubleshooting) and add explicit **downstream handoffs** for any common upstream capability declared out of scope.
   - Surface end-to-end parity evidence and intentional behavioral differences prominently from the overview or benchmarks page.
 
@@ -74,7 +75,7 @@ Order overview pages, Hub pages, and `README.md` by user decision value:
 ## 6. Navigation, URL Permanence & Deprecation Lifecycle
 
 - **Register every page:** Add new pages to the repo's navigation manifest (`SUMMARY.md`, sidebar config, frontmatter order, or README index) unless deliberately unlisted.
-- **Treat URLs as contracts:** Use lowercase `kebab-case` slugs describing stable concepts or tasks (avoid dates, temporary codenames, or deep fragile paths). Whenever moving or renaming a published page, record permanent `301` redirects in the repository's static redirect or site config rather than mutating live servers directly.
+- **Treat URLs as contracts:** Use lowercase `kebab-case` slugs describing stable concepts or tasks (avoid dates, temporary codenames, or deep fragile paths). Before any framework migration or major IA reorganization, inventory all existing URLs, `#fragment` anchors, and downloadable assets so none break. Whenever moving or renaming a published page, record permanent `301` redirects in the repository's static redirect or site config rather than mutating live servers directly.
 - **Deprecate gracefully (Bonsai maintenance):** Place a top admonition on deprecated pages stating (1) deprecated status, (2) version/date of deprecation and planned removal, and (3) link to the replacement or migration guide. Retain through the sunset window, then redirect or prune obsolete pages instead of leaving unmaintained content to mislead users and AI retrieval.
 
 ## Attribution

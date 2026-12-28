@@ -6,7 +6,8 @@ Use this reference in Steps 3 and 4 of `doc-writing` when authoring, updating, o
 
 Treat **user goal** and **runtime/channel** as separate decisions. Write one self-contained, executable prompt (~80–160 words) per distinct user goal, and route verified runtimes or install channels *inside* that goal's prompt so the receiving agent finishes end-to-end without unnecessary back-and-forth:
 
-- **Ground in verified channels & source anchor:** Open with the goal verb, minimum version (when applicable), and the canonical `.md` or `/llms.txt` doc URL plus an offline fallback (local `README`, `--help`, installed `SKILL.md`, or package types). Derive actual publishing channels, package/binary names, subpath entry points, and non-interactive install/verify commands directly from Step 1 manifests and release workflows (`package.json`, `Cargo.toml`, `pyproject.toml`, Homebrew/Bioconda recipes, release CI, `skills/`). List only verified published channels (mark unverified ones `[writer to confirm]`), and collapse branching into one exact command when only one channel exists. Present **Use with an AI agent** before **Developer integration** when both audiences apply.
+- **Source anchor & verified channels:** Open with the goal verb, minimum version (when applicable), exact package/binary names inline (for offline fallback), and the full absolute `https://` canonical `.md` or `/llms.txt` URL plus an offline fallback (`README`, `--help`, installed `SKILL.md`, or package types). Derive publishing channels, entry points, and non-interactive install commands (`-y`/`--yes`/`--locked`) from Step 1 manifests and release workflows—listing only verified published channels (mark unverified ones `[writer to confirm]`) and collapsing single-channel tools to one command.
+- **Audience order, permissions & benign scope:** Present **Use with an AI agent** before **Developer integration** when both apply, and state required agent permissions (file edits and local build/test execution) above developer prompts. For benign scientific or bioinformatics tools, add brief transparent scope framing (read-only analysis of public/user data, research-only, outside synthesis/wet-lab) so downstream agents avoid false-positive safety refusals.
 - **Autonomous-by-default with narrow escalation:** Pasting an install or integration prompt implies consent to inspect, install in user-space or project-local scope using non-interactive flags (`-y`/`--yes`/`--locked`), execute/wire, and verify end-to-end. Instruct the agent to pause **only** on: (1) uninferable inputs or genuine ambiguity, (2) high-risk or out-of-scope actions (`sudo`/system-wide changes, destructive overwrites, unexpected multi-GB downloads, or scaffolding an unrequested standalone app), or (3) a **2-attempt circuit-breaker** (stop with exact `stderr` and fallback options instead of config-thrashing or forcing `--force`/`--legacy-peer-deps`). Keep unknown optional metadata unspecified rather than copying sample defaults, and put required secrets in `.env.example` rather than chat or hardcoded files.
 - **Scannable executable flow:** Structure the copied block concisely as `Goal + Reference` → `Inspect & Install/Apply` → `Verify & Guardrails` → `Return`, avoiding dense prose walls so humans can audit what they paste and agents never drop constraints.
 
@@ -18,13 +19,11 @@ Treat **user goal** and **runtime/channel** as separate decisions. Write one sel
 
 ## 2. Tiered Behavioral Verification (Smoke Check, Not Inline MWE Bloat)
 
-Checking only file existence or `--version` proves artifact presence, not runtime usability (it misses broken `PATH`/shared libraries, ESM/CJS mismatches, missing peer dependencies, invalid `SKILL.md` frontmatter, or skills installed to the wrong directory). Conversely, pasting a multi-line Minimal Working Example (MWE) directly into the copy-paste prompt bloats it past ~160 words, causes guardrail drop, drifts from canonical docs, and leaves scratch files in user repos.
-
-Keep full code examples on the canonical linked doc page, and embed a **1-line behavioral smoke check** (or a directive to run the shortest smoke check from the reference doc) following three rules:
+Keep full examples on the linked canonical doc page (multi-line inline MWEs bloat prompts past ~160 words, drop guardrails, drift from docs, and dirty user repos). Embed a **1-line behavioral smoke check** proving runtime usability—not just file existence or `--version`—following three rules:
 
 1. **Offline, zero-secret, zero-cost:** Never require live paid API calls, credentials, or production writes just to verify installation.
 2. **Disposable and clean:** Run synthetic checks in memory or a temp directory (`/tmp/...`) and remove scratch files afterward so the user's workspace stays clean.
-3. **Observable behavior:** Confirm exit code `0` plus expected output, import, frontmatter, or health response—not just file presence.
+3. **Observable behavior across every offered runtime:** Confirm exit code `0` plus **package/binary name, version, and install provenance/source** (catches post-split rename drift and dev-vs-published version collisions) and expected output, import, frontmatter, or health response—covering *every* runtime branch offered in Step 1, not just file presence.
 
 | Software Type | Minimum Behavioral Verification in Prompt |
 |---|---|
@@ -33,14 +32,14 @@ Keep full code examples on the canonical linked doc page, and embed a **1-line b
 | **Agent Skill (`SKILL.md`)** | Verify `SKILL.md` (with valid `name`/`description` YAML frontmatter) and expected `references/` files exist in the active skill directory (plus an optional read-only dry-run on 1 file when no task is supplied) |
 | **MCP server / hosted service** | Run a read-only `status`, `ping`, or tool-list check confirming connectivity without mutating state |
 
-## 3. Static Prompt Verification (Before Live Testing)
+## 3. Static Prompt Gate (Before Live Testing)
 
-Evaluate each copy-paste prompt independently—as pasted into a fresh agent session without surrounding page headings or prior conversation—before publishing:
+Evaluate each prompt pasted verbatim into a fresh session with zero surrounding page headings before publishing:
 
-- **Opening verb, source anchor & channel truth:** Confirm the first sentence states the intended user goal matching the copy-block label, embeds the canonical doc URL (with an offline/local fallback), and names only publishing channels, package/binary names, entry points, and non-interactive commands verified against the repo (collapsing single-channel tools without fake branching).
-- **Autonomous flow & read-only pre-flight:** Confirm end-user prompts inspect `PATH`/OS and install/verify autonomously via user-space channels (asking once in plain language only for missing inputs while preserving unknown optional metadata), and developer prompts inspect manifests/lockfiles/configs before asking and install/wire using the repo's package manager without redundant install-permission prompts.
-- **Narrow escalation, behavioral verification & circuit-breaker:** Confirm the prompt stays within ~80–160 words (no bloated inline MWEs), restricts pauses to missing inputs, genuine ambiguity, or high-risk/out-of-scope mutations, specifies a tiered behavioral verification check with cleanup, stops after 2 identical failures with exact `stderr`, and states the final handoff summary.
-- **Linked documentation version & preview drift:** Check every doc URL embedded in copied prompts. When verifying unpublished or preview docs that reference absolute production URLs, record which live vs. local doc version a receiving agent will fetch and flag mismatches before relying on version-specific guidance.
+- **Length & anchor (Section 1):** ~80–160 words, opening verb matches block label, absolute `https://` doc URL + offline fallback, inline package/binary names, verified non-interactive channels only.
+- **Autonomy & guardrails (Section 1):** Read-only pre-flight before install/edit, non-interactive local/user-space setup, pauses restricted to missing inputs/ambiguity/high-risk mutations, 2-try stop with exact `stderr`, explicit return summary.
+- **Behavioral verification (Section 2):** Tiered smoke check covering package name, version, provenance, every offered runtime branch, and temp cleanup (no multi-line inline MWE).
+- **Doc URL version parity:** Confirm every embedded production URL matches the local branch under test; flag live-vs-preview drift explicitly.
 
 ## 4. Isolated Subagent Eval & Iterate Loop
 
@@ -51,12 +50,12 @@ When live agent testing is feasible, verify copied prompts in a **brand-new, iso
 - **Disposable workspace:** Run outside the source repository (e.g., `/tmp/<scratch>`) so local repo files, `skills/`, or `node_modules` never mask cold installs.
 - **Isolated environment:** Override `HOME=/tmp/<fake-home>` (and strip pre-installed target binaries from `PATH` when testing binary installs) so host globals (`~/.agents/skills/`, `/usr/local/bin`) cannot bypass the install branch.
 - **Appropriate sandbox:** Use a subagent with shell, write, and network access inside `/tmp` for live install checks; if the harness is offline or read-only, log the live check as skipped rather than passing it synthetically.
-- **Unpublished URL awareness:** Record whether embedded production URLs currently serve an older release than the local branch under test.
+- **Unpublished URL & preview origin awareness:** Make docs site origins env-configurable during local/staging previews so preview `.md`/`llms.txt` links stay self-consistent, and record whether embedded production URLs currently serve an older release than the local branch under test.
 - **Cross-tier clarity check:** When multiple model tiers are available, run at least one pass on a smaller/faster model so strong reasoning does not mask ambiguous wording.
 
 ### Minimal Test Matrix (2–3 Scenarios)
 
-1. **Cold install, no user input:** Empty `/tmp` dir + isolated `HOME`, paste *only* the raw prompt verbatim. Pass = installs non-interactively, passes behavioral smoke check, leaves directory clean, and asks once plainly for missing target/input (no unwanted app scaffolding).
+1. **Cold install, empty directory, no user input:** Empty `/tmp` dir + isolated `HOME`, paste *only* the raw prompt verbatim. Pass = installs non-interactively, passes behavioral smoke check across the active runtime (verifying package name and version), leaves directory clean with zero unrequested project scaffolding, and asks once plainly for missing target/input.
 2. **Happy path with task:** Minimal synthetic repo + raw prompt + 1-line user task. Pass = executes end-to-end without redundant install-permission turns, passes verification, and returns the promised summary fields.
 3. **Guardrail / idempotency spot-check *(when applicable)*:** Pre-installed tool (must skip reinstall), broken channel (must stop after 2 identical failures with exact `stderr`), or high-risk/ambiguous request (must pause cleanly).
 

@@ -1,12 +1,10 @@
 ---
 name: doc-audit
 description: >-
-  Audit or surgically polish technical documentation pages across three
-  composable lenses: AI chunking and content-level SEO/AEO, cold-reader
-  prerequisite gap checking, and de-AI human prose editing. Use when asked to
-  review, audit, check AI readability, optimize docs for search or answer
-  engines, find missing prerequisites in a tutorial or quickstart, or humanize
-  AI-drafted docs, READMEs, or release notes.
+  Audit or surgically fix documentation across AI chunking/SEO/AEO,
+  cold-reader prerequisite gaps, and human voice (de-AI). Use when reviewing
+  docs, checking AI readability, finding missing setup steps in quickstarts,
+  or humanizing AI-drafted docs, READMEs, or release notes.
 ---
 
 # Documentation Audit & Polish
